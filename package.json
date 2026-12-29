@@ -1,9 +1,18 @@
 {
   "name": "@pebl-hank/node-red-fritzbox",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Node-RED nodes for the FRITZ!Box: Smart Home REST API of FRITZ!OS 8 (heating, sockets, lamps, blinds, weekly schedules), call monitor, call list, phonebook and TR-064",
   "private": true,
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "pebl-hank",
+  "homepage": "https://github.com/pebl-hank/node-red-fritzbox#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pebl-hank/node-red-fritzbox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pebl-hank/node-red-fritzbox/issues"
+  },
   "keywords": [
     "node-red",
     "fritzbox",

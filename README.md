@@ -1,17 +1,37 @@
 # @pebl-hank/node-red-fritzbox
 
-Node-RED nodes for the FRITZ!Box:
+Node-RED nodes for the FRITZ!Box: heating, sockets, lamps, blinds, calls and more.
 
-- **Smart Home** with the FRITZ! Smart Home REST API of FRITZ!OS 8 (`/api/v0/smarthome`, FRITZ!OS 8.20+,
-  full feature set with 8.50+). Reads current values and weekly schedules of FRITZ!DECT / FRITZ!Smart
+> [!IMPORTANT]
+> **Uses the new Smart Home REST API of FRITZ!OS 8** (8.20 or newer, 8.50+ recommended),
+> not the older AHA-HTTP interface.
+
+> [!WARNING]
+> **Unofficial hobby project. It has nothing to do with AVM / FRITZ! GmbH**: not made, checked, supported or endorsed by
+> the manufacturer. Please do not ask the manufacturer for help with these nodes. FRITZ!, FRITZ!Box and other product
+> names belong to their owner and are used here only to say which devices the nodes work with.
+
+> [!NOTE]
+> **Made with AI, use at your own risk, noncommercial use only.** See [Disclaimer](#disclaimer) and [License](#license).
+
+**Current values of all thermostats and sockets** (example 01, invented test data):
+
+![Example flow 01 in Node-RED: the current values node and the values of a thermostat in the debug sidebar](images/current-values.png)
+
+**Who is calling?** Call monitor with names from the phonebook, call list and contacts (example 07, invented test data):
+
+![Example flow 07 in Node-RED: an incoming call with the name of the caller in the debug sidebar](images/telephony.png)
+
+## What it can do
+
+- **Smart Home** with the REST API (`/api/v0/smarthome`). Reads current values and weekly schedules of FRITZ!DECT / FRITZ!Smart
   thermostats, sockets and groups, and changes them (set point, boost, window open, on/off, presets,
-  weekly schedules). Not based on the older AHA-HTTP interface.
+  weekly schedules).
 - **Telephony**: call monitor (a message for every incoming, outgoing, answered and ended call), call list, phonebook,
   name for a number.
 - **Everything else** of the TR-064 interface: home network, presence of a device, (guest) WLAN, internet connection …
 
-> Unofficial project. Not affiliated with or endorsed by FRITZ! GmbH (formerly AVM).
-> Status: in development, not published. Writing is off unless you allow it in the config node.
+Changing anything is off unless you allow it in the config node.
 
 ## Nodes
 
@@ -51,6 +71,14 @@ numbers, names or passwords.
   only the Smart Home nodes (`fritz-rest-*`) need the REST API
 - Node-RED 3.0 or newer, Node.js 18 or newer
 - No other packages (only Node.js built-ins)
+
+## Installation
+
+The package is not on npm yet. Until then:
+
+1. Download or clone this repository and run `npm pack` in its folder. This creates a `.tgz` file.
+2. In Node-RED: *Menu → Manage palette → Install*, use the upload button and choose the `.tgz` file.
+3. After an update restart Node-RED.
 
 ## Setting up a FRITZ!Box user
 
@@ -96,6 +124,8 @@ Example 08 shows whether a phone is at home and whether the guest WLAN is on.
 - After a **rejected login no further attempt** is made until the next deploy: the box blocks logins for a
   growing time after each failure. The nodes show a red status. If the box itself reports a block (e.g. after
   someone mistyped in the web UI), the nodes wait exactly that long and then try once more.
+- `fritz-rest-overview` sends one message per unit, all at once. If the nodes behind it read, change and save a common
+  store, limit the rate with a `delay` node, otherwise values can overwrite each other.
 - After a pause of more than 9 minutes the nodes first ask the box whether the session is still valid, and log in again if
   not. They do not keep the session open artificially: the number of sessions on the box is limited.
 - The box answers "no rights" (3001) both for a missing right and for an expired session. The nodes therefore ask the box
@@ -144,6 +174,19 @@ python tools/make_examples.py         # regenerate examples/
 
 The test data in `test/fixtures/` is invented. Changes: [CHANGELOG.md](CHANGELOG.md).
 
+## Disclaimer
+
+**Use at your own risk.** The software comes as is, without any warranty. As far as the law allows, the author is not
+liable for any damage caused by using it, for example to devices, heating, data, settings or through costs. These nodes can
+change your heating and the settings of your FRITZ!Box: save the box settings first, try changes on a single device, and
+do not rely on the nodes for anything where a failure could be dangerous or expensive, such as frost protection or emergency calls.
+
+**Made with AI.** Code, texts and tests were written largely by an AI (Claude by Anthropic) on behalf of the author, who
+reviewed the project. It can still contain mistakes. [What has been tested](#what-has-been-tested) says what was
+tried on a real box.
+
 ## License
 
-MIT, see [LICENSE](LICENSE).
+[PolyForm Noncommercial License 1.0.0](LICENSE): you may use, change and share the nodes for **noncommercial purposes**, such
+as in your own home. **Selling them or using them commercially is not allowed.** The source is public, but because of this
+restriction it is not "open source" in the strict sense. Only the text in [LICENSE](LICENSE) is binding.

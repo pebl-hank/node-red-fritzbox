@@ -1,17 +1,25 @@
 # Changelog
 
-## 0.3.2 (not released)
+Versions before 0.4.0 were never published.
+
+## 0.4.0
+
+- First version prepared for publication. The nodes work as in 0.3.2
+- License: PolyForm Noncommercial 1.0.0 (no commercial use, no selling)
+- README: screenshots, disclaimer, note about AI, what has been tested on a real box
+
+## 0.3.2
 
 - After a pause of more than 9 minutes the session is checked before the next request, so requests (above all changes)
   no longer run into an error first. The handling of error 3001 from 0.3.1 stays as a fallback
 
-## 0.3.1 (not released)
+## 0.3.1
 
 - Fixed (in all versions so far): after an expired session (about 20 minutes without requests) every Smart Home request
   failed with error 3001 until the next deploy. A real box reports an expired session like a missing right; the nodes now
   ask the box whether the session is still valid and log in again once
 
-## 0.3.0 (not released)
+## 0.3.0
 
 - `fritz-rest-request`: also PUT, POST and DELETE, so every path of the API can be used. Only with "Allow writing" in the
   config node; deleting additionally needs the new option "Also allow deleting" (off by default)
@@ -21,7 +29,7 @@
 - `fritz-phonebook`: picture, door phone, quick dial and vanity number; `fritz-calllist`: kind of the own number
 - Resetting is blocked in one place for both interfaces (factory reset, Zigbee reset code, end positions of blinds)
 
-## 0.2.0 (not released)
+## 0.2.0
 
 - `fritz-tr064`: any action of the TR-064 interface, chosen from the list of the box. Changes only with the new option
   "Allow TR-064 changes" in the config node (off by default); factory reset is never possible
@@ -31,7 +39,7 @@
 - Fixed: labels in the flow, the action list of `fritz-rest-control` and the result of "Test connection" showed text
   keys instead of texts
 
-## 0.1.0 (not released)
+## 0.1.0
 
 First version.
 
