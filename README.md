@@ -12,7 +12,7 @@ Node-RED nodes for the FRITZ!Box: heating, sockets, lamps, blinds, calls and mor
 > names belong to their owner and are used here only to say which devices the nodes work with.
 
 > [!NOTE]
-> **Made with AI, use at your own risk, noncommercial use only.** See [Disclaimer](#disclaimer) and [License](#license).
+> **Made with AI, use at your own risk.** See [Disclaimer](#disclaimer).
 
 **Current values of all thermostats and sockets** (example 01, invented test data):
 
@@ -187,6 +187,4 @@ tried on a real box.
 
 ## License
 
-[PolyForm Noncommercial License 1.0.0](LICENSE): you may use, change and share the nodes for **noncommercial purposes**, such
-as in your own home. **Selling them or using them commercially is not allowed.** The source is public, but because of this
-restriction it is not "open source" in the strict sense. Only the text in [LICENSE](LICENSE) is binding.
+MIT, see [LICENSE](LICENSE).

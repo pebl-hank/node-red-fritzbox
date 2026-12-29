@@ -5,7 +5,6 @@ Versions before 0.4.0 were never published.
 ## 0.4.0
 
 - First version prepared for publication. The nodes work as in 0.3.2
-- License: PolyForm Noncommercial 1.0.0 (no commercial use, no selling)
 - README: screenshots, disclaimer, note about AI, what has been tested on a real box
 
 ## 0.3.2
