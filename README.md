@@ -31,6 +31,20 @@ Node-RED nodes for the FRITZ!Box:
 Every node has a help text in the Node-RED sidebar (English and German). Examples:
 *Import → Examples → @pebl-hank/node-red-fritzbox*.
 
+## What has been tested
+
+All nodes are tested automatically against simulated boxes. On a real box (FRITZ!Box 4690, FRITZ!OS 8.51) so far:
+
+| Tested on a real box | Not yet tested on a real box |
+|---|---|
+| Login, also after a long pause | Call list, phonebook and names (`fritz-calllist`, `fritz-phonebook`, `fritz-contact`) |
+| Current values and weekly schedules of thermostats and a socket | TR-064 (`fritz-tr064`) |
+| Changing the set point of a thermostat | All other changes, e.g. boost, schedules, holiday, switching sockets |
+| Call monitor (`fritz-callmonitor`) | Lamps, blinds, groups, templates, automations and sensors; changes with `fritz-rest-request` |
+
+If something does not work with your box, please report it with the FRITZ!OS version and the error text, but without phone
+numbers, names or passwords.
+
 ## Requirements
 
 - FRITZ!Box or FRITZ!Smart Gateway with **FRITZ!OS 8.20 or newer** (8.50+ recommended);
