@@ -1,0 +1,17 @@
+{
+    "fritz-calllist": {
+        "paletteName": "Anrufliste",
+        "label": {
+            "box": "FRITZ!Box",
+            "days": "Tage",
+            "max": "Einträge",
+            "name": "Name"
+        },
+        "tip": "Grenzen: Anrufe der letzten Tage und höchste Zahl der Einträge; leer = alle. Der FRITZ!Box-Benutzer braucht das Recht für <b>Sprachnachrichten, Faxnachrichten, FRITZ!App Fon und Anrufliste</b>.",
+        "status": {
+            "noBox": "keine Box eingestellt",
+            "asking": "frage die Box",
+            "error": "Fehler"
+        }
+    }
+}

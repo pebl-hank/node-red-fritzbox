@@ -1,0 +1,37 @@
+{
+    "fritz-rest-schedule": {
+        "paletteName": "Wochenpläne",
+        "label": {
+            "box": "FRITZ!Box",
+            "units": "Einheiten",
+            "loadUnits": "Einheiten von der Box laden",
+            "interval": "Lesen alle",
+            "minutes": "min (0 = nur auf Eingang)",
+            "contextKey": "Globaler Schlüssel",
+            "name": "Name",
+            "statistics": "Statistik ausgeben (msg.statistics, z. B. Temperatur der letzten 24 h)"
+        },
+        "tip": "Keine Einheit gewählt = alle Thermostate und schaltbaren Einheiten. Die Liste lässt sich erst laden, wenn die Box deployt ist. Braucht das Recht <b>FRITZ!Box Einstellungen</b>. Globaler Schlüssel leer = nichts im globalen Kontext ablegen.",
+        "outputs": {
+            "schedule": "Plan je Einheit",
+            "changed": "geänderte Pläne"
+        },
+        "units": {
+            "chooseBox": "Erst eine Box wählen.",
+            "notDeployed": "Box noch nicht deployt – erst deployen, dann laden.",
+            "httpError": "Box antwortet HTTP __status__ (Fehler __code__).",
+            "networkError": "Fehler: __message__"
+        },
+        "status": {
+            "noBox": "keine Box eingestellt",
+            "reading": "lese",
+            "noRights": "keine Rechte für Wochenpläne",
+            "error": "Fehler"
+        },
+        "errors": {
+            "busy": "Lese noch, Anfrage ignoriert.",
+            "noRights": "Keine Rechte für Wochenpläne (__path__): Der Benutzer braucht das Recht „FRITZ!Box Einstellungen“.",
+            "httpError": "HTTP __status__ (Fehler __code__) für __path__"
+        }
+    }
+}

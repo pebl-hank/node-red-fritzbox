@@ -1,0 +1,31 @@
+<script type="text/html" data-help-name="fritz-rest-request">
+    <p>Calls any path of the FRITZ! Smart Home REST API: reads (GET) and, if allowed, changes (PUT, POST) or deletes (DELETE).</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt class="optional">path <span class="property-type">string</span></dt>
+        <dd>Path relative to <code>/api/v0/smarthome</code>; when reading it overrides the path set in the node,
+            otherwise it only counts if the path in the node is empty.</dd>
+        <dt class="optional">payload <span class="property-type">object</span></dt>
+        <dd>For PUT and POST: what to send, in the format of the API. It is sent unchecked.</dd>
+        <dt class="optional">method <span class="property-type">string</span></dt>
+        <dd>Only used if the node's method is “from msg.method”.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>The answer of the box as JSON (unchanged).</dd>
+        <dt>statusCode <span class="property-type">number</span></dt>
+        <dd>HTTP status of the answer.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Examples: <code>/overview</code> (everything), <code>/overview/units</code>,
+       <code>/overview/devices/{UID}</code>, <code>/configuration/units/{UID}</code> (weekly schedule,
+       needs more rights). UIDs with spaces must be URL-encoded (<code>%20</code>).</p>
+    <p>Special path <code>/boxinfo</code>: model and FRITZ!OS version of the box, e.g.
+       <code>{model: "FRITZ!Box 4690", version: "8.51"}</code>. Needs no login.</p>
+    <p>PUT and POST need <b>Allow writing</b> in the config node, DELETE also needs <b>Also allow deleting</b>.
+       Resetting devices is never possible. For everyday changes use <code>fritz-rest-control</code>: it checks the values.</p>
+    <p>On an error answer (e.g. HTTP 400 with error 3001 = no rights) nothing is sent; the error goes
+       to a Catch node, with <code>msg.payload</code>, <code>msg.statusCode</code> and
+       <code>msg.errorCode</code> set.</p>
+</script>

@@ -1,0 +1,49 @@
+{
+    "fritz-rest-box": {
+        "label": {
+            "name": "Name",
+            "host": "Adresse",
+            "protocol": "Protokoll",
+            "allowSelfSigned": "Selbst signiertes Zertifikat der Box akzeptieren",
+            "username": "Benutzer",
+            "password": "Kennwort",
+            "timeout": "Zeitlimit",
+            "testButton": "Verbindung testen",
+            "allowWrite": "Schreiben erlauben (schalten, Temperaturen, Wochenpläne setzen)",
+            "allowDelete": "Auch Löschen erlauben (Geräte, Gruppen, Vorlagen …)",
+            "allowTr064Write": "TR-064-Änderungen erlauben (z. B. WLAN, Neustart)",
+            "tr064Port": "TR-064-Port",
+            "automatic": "automatisch"
+        },
+        "tip": "Einen FRITZ!Box-Benutzer mit dem Recht <b>Smart Home</b> verwenden. Wochenpläne brauchen zusätzlich das Recht <b>FRITZ!Box Einstellungen</b> (oder eine App-Anmeldung), Anrufliste und Telefonbuch das Recht für <b>Sprachnachrichten, Faxnachrichten, FRITZ!App Fon und Anrufliste</b>. Alle Nodes teilen sich eine Anmeldung je Box; nach einer abgelehnten Anmeldung folgt bis zum nächsten Deploy kein weiterer Versuch.",
+        "test": {
+            "running": "Teste …",
+            "requestFailed": "Testanfrage fehlgeschlagen (HTTP __status__).",
+            "certificate": "Zertifikat nicht akzeptiert (__message__). Die FRITZ!Box nutzt ein selbst signiertes Zertifikat: Häkchen „Selbst signiertes Zertifikat der Box akzeptieren“ setzen oder im Heimnetz http verwenden.",
+            "unreachable": "Box nicht erreichbar: __message__",
+            "versionUnknown": "FRITZ!OS-Version nicht lesbar – weiter.",
+            "version_ok": "__model__, FRITZ!OS __version__.",
+            "version_untested": "__model__, FRITZ!OS __version__ – neuer als getestet (__newestTested__), sollte funktionieren.",
+            "version_limited": "__model__, FRITZ!OS __version__ – nur Grundfunktionen der API; FRITZ!OS 8.50 oder neuer empfohlen.",
+            "version_tooOld": "__model__, FRITZ!OS __version__ – zu alt. Die Smart-Home-REST-API braucht FRITZ!OS 8.20 oder neuer.",
+            "loginPageMissing": "Keine Anmeldeseite – FRITZ!OS zu alt (unter 5.50) oder keine FRITZ!Box.",
+            "loginBlocked": "Die Box sperrt Anmeldungen nach früheren Fehlversuchen noch __blockTime__ s. Bitte warten.",
+            "loginFailed": "Anmeldung abgelehnt – Benutzer oder Kennwort falsch. Die Box sperrt Anmeldungen jetzt __blockTime__ s.",
+            "loginOk": "Anmeldung ok. Rechte: __rights__",
+            "apiMissing": "Keine Smart-Home-REST-API – FRITZ!OS 8.20 oder neuer nötig.",
+            "overviewNoRights": "Kein Zugriff auf Smart Home – der Benutzer braucht das Recht Smart Home.",
+            "overviewOk": "Smart Home: __devices__ Geräte, __units__ Einheiten, __groups__ Gruppen.",
+            "noUnits": "Keine Einheiten gefunden, Zugriff auf Wochenpläne nicht geprüft.",
+            "configurationOk": "Wochenpläne lesbar.",
+            "configurationNoRights": "Wochenpläne nicht lesbar – braucht das Recht „FRITZ!Box Einstellungen“ (oder eine App-Anmeldung).",
+            "httpError": "Unerwartete Antwort: HTTP __status__, Fehler __code__.",
+            "networkError": "Fehler: __message__",
+            "passwordMissing": "Kein Kennwort eingetragen – keine Anmeldung versucht (ein leeres Kennwort zählt als Fehlversuch).",
+            "hostMissing": "Bitte die Adresse der Box eintragen."
+        },
+        "errors": {
+            "loginStopped": "Anmeldung fehlgeschlagen, kein weiterer Versuch bis zum nächsten Deploy: __message__",
+            "nodeTooOld": "Node.js __version__ ist zu alt für die FRITZ!-REST-Palette: Node.js __minimum__ oder neuer ist nötig."
+        }
+    }
+}

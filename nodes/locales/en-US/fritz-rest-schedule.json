@@ -1,0 +1,37 @@
+{
+    "fritz-rest-schedule": {
+        "paletteName": "weekly schedules",
+        "label": {
+            "box": "FRITZ!Box",
+            "units": "Units",
+            "loadUnits": "Load units from box",
+            "interval": "Read every",
+            "minutes": "min (0 = only on input)",
+            "contextKey": "Global key",
+            "name": "Name",
+            "statistics": "Output statistics (msg.statistics, e.g. temperature of the last 24 h)"
+        },
+        "tip": "No units selected = all thermostats and switchable units. Loading the list needs a deployed box. Needs the right <b>FRITZ!Box settings</b>. Global key empty = nothing stored in the global context.",
+        "outputs": {
+            "schedule": "schedule per unit",
+            "changed": "changed schedules"
+        },
+        "units": {
+            "chooseBox": "Choose a box first.",
+            "notDeployed": "Box not deployed yet – deploy first, then load.",
+            "httpError": "Box answered HTTP __status__ (error __code__).",
+            "networkError": "Error: __message__"
+        },
+        "status": {
+            "noBox": "no box configured",
+            "reading": "reading",
+            "noRights": "no rights for schedules",
+            "error": "error"
+        },
+        "errors": {
+            "busy": "Still reading, request ignored.",
+            "noRights": "No rights for weekly schedules (__path__): the user needs the right “FRITZ!Box settings”.",
+            "httpError": "HTTP __status__ (error __code__) for __path__"
+        }
+    }
+}

@@ -1,0 +1,318 @@
+[
+    {
+        "id": "ex5tab",
+        "type": "tab",
+        "label": "FRITZ! lamps, blinds, templates"
+    },
+    {
+        "id": "ex5box",
+        "type": "fritz-rest-box",
+        "name": "FRITZ!Box",
+        "host": "fritz.box",
+        "protocol": "http",
+        "allowSelfSigned": false,
+        "timeout": 15,
+        "allowWrite": false
+    },
+    {
+        "id": "ex5c1",
+        "type": "comment",
+        "z": "ex5tab",
+        "name": "Lamps, blinds and templates (writes to the box!)",
+        "info": "Nothing happens until you\n1. tick 'Allow writing' in the FRITZ!Box config node and\n2. choose a lamp, blind or template in each control node ('Load units from box' after the first deploy; templates are marked [template]).\n\nRight Smart Home is enough. Color only works if the lamp supports the color mode; otherwise the node refuses before sending.",
+        "x": 260,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "ex5inj1",
+        "type": "inject",
+        "z": "ex5tab",
+        "name": "lamp 30 %",
+        "props": [
+            {
+                "p": "payload",
+                "v": "30",
+                "vt": "num"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "ex5lvl"
+            ]
+        ]
+    },
+    {
+        "id": "ex5inj2",
+        "type": "inject",
+        "z": "ex5tab",
+        "name": "lamp 100 %",
+        "props": [
+            {
+                "p": "payload",
+                "v": "100",
+                "vt": "num"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "ex5lvl"
+            ]
+        ]
+    },
+    {
+        "id": "ex5lvl",
+        "type": "fritz-rest-control",
+        "z": "ex5tab",
+        "name": "",
+        "box": "ex5box",
+        "unit": "",
+        "action": "level",
+        "defaultMinutes": 30,
+        "x": 420,
+        "y": 120,
+        "wires": [
+            [
+                "ex5dbg"
+            ]
+        ]
+    },
+    {
+        "id": "ex5inj3",
+        "type": "inject",
+        "z": "ex5tab",
+        "name": "blue",
+        "props": [
+            {
+                "p": "payload",
+                "v": "{\"hue\":240,\"saturation\":255}",
+                "vt": "json"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 200,
+        "wires": [
+            [
+                "ex5col"
+            ]
+        ]
+    },
+    {
+        "id": "ex5col",
+        "type": "fritz-rest-control",
+        "z": "ex5tab",
+        "name": "",
+        "box": "ex5box",
+        "unit": "",
+        "action": "color",
+        "defaultMinutes": 30,
+        "x": 420,
+        "y": 200,
+        "wires": [
+            [
+                "ex5dbg"
+            ]
+        ]
+    },
+    {
+        "id": "ex5inj4",
+        "type": "inject",
+        "z": "ex5tab",
+        "name": "warm white 2700 K",
+        "props": [
+            {
+                "p": "payload",
+                "v": "2700",
+                "vt": "num"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 260,
+        "wires": [
+            [
+                "ex5ct"
+            ]
+        ]
+    },
+    {
+        "id": "ex5ct",
+        "type": "fritz-rest-control",
+        "z": "ex5tab",
+        "name": "",
+        "box": "ex5box",
+        "unit": "",
+        "action": "colorTemperature",
+        "defaultMinutes": 30,
+        "x": 420,
+        "y": 260,
+        "wires": [
+            [
+                "ex5dbg"
+            ]
+        ]
+    },
+    {
+        "id": "ex5inj5",
+        "type": "inject",
+        "z": "ex5tab",
+        "name": "blind up",
+        "props": [
+            {
+                "p": "payload",
+                "v": "up",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 320,
+        "wires": [
+            [
+                "ex5bl"
+            ]
+        ]
+    },
+    {
+        "id": "ex5inj6",
+        "type": "inject",
+        "z": "ex5tab",
+        "name": "blind stop",
+        "props": [
+            {
+                "p": "payload",
+                "v": "stop",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 360,
+        "wires": [
+            [
+                "ex5bl"
+            ]
+        ]
+    },
+    {
+        "id": "ex5inj7",
+        "type": "inject",
+        "z": "ex5tab",
+        "name": "blind down",
+        "props": [
+            {
+                "p": "payload",
+                "v": "down",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 400,
+        "wires": [
+            [
+                "ex5bl"
+            ]
+        ]
+    },
+    {
+        "id": "ex5bl",
+        "type": "fritz-rest-control",
+        "z": "ex5tab",
+        "name": "",
+        "box": "ex5box",
+        "unit": "",
+        "action": "blind",
+        "defaultMinutes": 30,
+        "x": 420,
+        "y": 360,
+        "wires": [
+            [
+                "ex5dbg"
+            ]
+        ]
+    },
+    {
+        "id": "ex5inj8",
+        "type": "inject",
+        "z": "ex5tab",
+        "name": "apply template",
+        "props": [
+            {
+                "p": "payload",
+                "v": "true",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 460,
+        "wires": [
+            [
+                "ex5tpl"
+            ]
+        ]
+    },
+    {
+        "id": "ex5tpl",
+        "type": "fritz-rest-control",
+        "z": "ex5tab",
+        "name": "",
+        "box": "ex5box",
+        "unit": "",
+        "action": "applyTemplate",
+        "defaultMinutes": 30,
+        "x": 420,
+        "y": 460,
+        "wires": [
+            [
+                "ex5dbg"
+            ]
+        ]
+    },
+    {
+        "id": "ex5dbg",
+        "type": "debug",
+        "z": "ex5tab",
+        "name": "state after change",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 680,
+        "y": 280,
+        "wires": []
+    }
+]

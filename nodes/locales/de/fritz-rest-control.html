@@ -1,0 +1,62 @@
+<script type="text/html" data-help-name="fritz-rest-control">
+    <p>Ändert eine Einheit: Solltemperatur, Boost, Fenster offen, Ein/Aus, Komfort-/Absenktemperatur,
+       Wochenplan, Urlaub, Sommerpause, Offset oder Tastensperre; löst Vorlagen aus und schaltet Automationen ein/aus. <b>Handelt nur, wenn eine Nachricht ankommt</b> – nie beim Deploy.</p>
+    <h3>Eingaben</h3>
+    <dl class="message-properties">
+        <dt>payload</dt>
+        <dd>Der neue Wert, je nach Aktion:
+            <ul>
+                <li><b>Soll / Komfort / Absenk</b>: °C, 8 … 28 in 0,5-Schritten; Soll auch <code>"on"</code>/<code>"off"</code></li>
+                <li><b>Soll erhöhen / senken</b>: Änderung in °C in 0,5-Schritten, z. B. <code>0.5</code> oder <code>-1</code>;
+                    das Ergebnis bleibt zwischen 8 und 28 °C</li>
+                <li><b>Soll auf Komfort- / Absenktemperatur stellen</b>: beliebige payload; nimmt die im Thermostat
+                    gespeicherte Vorgabe und ändert sie nicht</li>
+                <li><b>Boost / Fenster offen</b>: <code>true</code> (Dauer aus dem Node), Minuten oder <code>false</code> zum Beenden</li>
+                <li><b>Ein / Aus</b>: <code>true</code>/<code>false</code>, <code>"on"</code>/<code>"off"</code>, <code>"toggle"</code></li>
+                <li><b>Wochenplan</b>: <code>msg.payload</code> des Wochenplan-Nodes (<code>days.monday.points</code> …),
+                    ggf. geändert, oder eine Liste von Timer-Einträgen <code>{time, temperaturePreset|onOff}</code></li>
+                <li><b>Helligkeit / Position</b>: 0 … 100 (%), Lampen und Rollläden</li>
+                <li><b>Farbe</b>: <code>{hue: 0…359, saturation: 0…255}</code>; <b>Farbtemperatur</b>: Kelvin
+                    (Lampen meist 2700 … 6500) – nur, wenn die Lampe den Modus kann</li>
+                <li><b>Rollladen</b>: <code>"up"</code>, <code>"down"</code>, <code>"stop"</code></li>
+                <li><b>Vorlage / Szenario auslösen</b>: beliebige payload; die Vorlage wird im Node gewählt</li>
+                <li><b>Urlaubszeiten</b>: <code>{temperature: 16, periods: [{from: "2027-02-14T15:00", to: "2027-02-20"}]}</code>,
+                    bis zu 4 Zeiten; ersetzt alle gespeicherten, <code>false</code> entfernt sie. Temperatur auch
+                    <code>"off"</code>; ohne sie werden nur die Zeiten gesendet</li>
+                <li><b>Sommerpause</b>: <code>{from: "05-15", to: "09-15"}</code> (Heizung aus, Frostschutz), <code>false</code> zum Beenden</li>
+                <li><b>Offset</b>: Korrektur der gemessenen Temperatur, -5 … 5 °C in 0,5-Schritten; ein in der Box
+                    gewählter externer Sensor wird dadurch ersetzt</li>
+                <li><b>Tastensperre</b>, <b>Automation</b>: <code>true</code>/<code>false</code>, <code>"on"</code>/<code>"off"</code>, <code>"toggle"</code></li>
+            </ul></dd>
+        <dt class="optional">uid <span class="property-type">string</span></dt>
+        <dd>Nur wirksam, wenn im Node keine Einheit gewählt ist.</dd>
+        <dt class="optional">ain <span class="property-type">string</span></dt>
+        <dd>Statt <code>msg.uid</code>, für Flows, die mit AINs arbeiten: die AIN der Einheit
+            (<code>payload.ain</code> des Übersicht-Nodes), Leerzeichen werden ignoriert. Nur wirksam, wenn weder
+            der Node noch <code>msg.uid</code> eine Einheit nennt.</dd>
+        <dt class="optional">action <span class="property-type">string</span></dt>
+        <dd>Nur wirksam, wenn die Aktion im Node „aus msg.action“ ist: <code>setPoint</code>, <code>adjustSetPoint</code>,
+            <code>setPointComfort</code>, <code>setPointReduced</code>, <code>boost</code>,
+            <code>windowOpen</code>, <code>onOff</code>, <code>comfort</code>, <code>reduced</code>, <code>schedule</code>,
+            <code>level</code>, <code>color</code>, <code>colorTemperature</code>, <code>blind</code>, <code>applyTemplate</code>,
+            <code>holiday</code>, <code>summer</code>, <code>temperatureOffset</code>, <code>keyLock</code>, <code>automation</code>.</dd>
+    </dl>
+    <h3>Ausgaben</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Aktuelle Werte der Einheit nach der Änderung (Format wie beim Übersicht-Node); bei einer Vorlage
+            <code>{uid, name, applied: true}</code>, bei einer Automation <code>{uid, name, enabled}</code>.</dd>
+        <dt>request <span class="property-type">object</span></dt>
+        <dd>Was gesendet wurde: <code>uid</code>, <code>action</code>, <code>value</code>, <code>path</code>, <code>body</code>.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Braucht <b>Schreiben erlauben</b> im FRITZ!Box-Config-Node; sonst wird nichts gesendet. Jeder Wert wird
+       vor dem Senden geprüft. Rechte: Soll, Boost, Fenster offen und Ein/Aus brauchen <b>Smart Home</b>;
+       Vorgaben, Wochenpläne, Urlaub, Sommerpause, Offset und Tastensperre brauchen <b>FRITZ!Box Einstellungen</b>. Lampen,
+       Rollläden, Vorlagen und Automationen brauchen <b>Smart Home</b>.</p>
+    <p>Die Box speichert kein Jahr: <b>Urlaub und Sommerpause kommen jedes Jahr wieder</b>, bis sie entfernt werden. Der
+       letzte Tag zählt mit. Zeiten dürfen sich nicht überschneiden, auch Urlaub und Sommerpause nicht.</p>
+    <p>Eine im Node gewählte Einheit oder Aktion lässt sich nicht per Nachricht überschreiben. Wer den Ausgang
+       eines Übersicht- oder Wochenplan-Nodes (mit <code>msg.uid</code>) hierher verbindet, schaltet also nie
+       andere Einheiten.</p>
+</script>

@@ -1,0 +1,25 @@
+<script type="text/html" data-help-name="fritz-phonebook">
+    <p>Liest ein Telefonbuch der FRITZ!Box oder alle. Jede Nachricht löst das Lesen aus.</p>
+    <h3>Ausgaben</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">array</span></dt>
+        <dd>Liste der Kontakte, jeweils mit:</dd>
+        <dt>name <span class="property-type">string</span></dt>
+        <dd>Name des Kontakts.</dd>
+        <dt>numbers <span class="property-type">array</span></dt>
+        <dd>Nummern als <code>{number, type, isPreferred, quickDial, vanity}</code>.</dd>
+        <dt>emails <span class="property-type">array</span></dt>
+        <dd>E-Mail-Adressen.</dd>
+        <dt>isImportant <span class="property-type">boolean</span></dt>
+        <dd>Als wichtige Person markiert.</dd>
+        <dt>imagePath <span class="property-type">string</span></dt>
+        <dd>Pfad des Bildes auf der Box, sonst leer.</dd>
+        <dt>doorPhone <span class="property-type">object</span></dt>
+        <dd><code>{videoUrl, openKey}</code> einer Türsprechanlage, sonst <code>null</code>.</dd>
+        <dt>phonebookId, phonebookName, uniqueId <span class="property-type">string</span></dt>
+        <dd>Wo der Kontakt gespeichert ist.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Liest nur.</p>
+    <p>Der FRITZ!Box-Benutzer braucht das Recht für <b>Sprachnachrichten, Faxnachrichten, FRITZ!App Fon und Anrufliste</b>.</p>
+</script>

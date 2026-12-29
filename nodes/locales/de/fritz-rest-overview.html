@@ -1,0 +1,32 @@
+<script type="text/html" data-help-name="fritz-rest-overview">
+    <p>Aktuelle Werte der Smart-Home-Einheiten: Temperatur, Soll, Komfort-/Absenktemperatur, nächster
+       Schaltpunkt, Boost/Fenster offen, Urlaub/Sommer, Batterie, Ein/Aus. Nur lesend.</p>
+    <h3>Eingaben</h3>
+    <p>Jede Nachricht startet einen Lesevorgang. Zusätzlich liest der Node alle <i>N</i> Minuten
+       (erstes Mal 10 s nach dem Deploy); 0 = nur auf Eingang.</p>
+    <h3>Ausgaben</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd><code>uid</code>, <code>ain</code>, <code>name</code>, <code>unitType</code>, <code>connected</code>,
+            <code>temperature</code> (°C) und, sofern die Einheit sie hat:
+            <code>setPoint</code>, <code>comfort</code>, <code>reduced</code>,
+            <code>nextChange</code> (<code>time</code> ISO, <code>celsius</code>),
+            <code>boost</code>/<code>windowOpen</code> (<code>active</code>, <code>until</code>),
+            <code>holidayActive</code>, <code>summerActive</code>, <code>on</code>,
+            <code>power</code> (W), <code>voltage</code> (V), <code>current</code> (A), <code>energy</code> (Wh),
+            <code>battery</code> (%), <code>batteryLow</code>,
+            <code>keysLocked</code> (Tastensperre), <code>apiLocked</code>, <code>humidity</code> (%), <code>illuminance</code> (Lux),
+            <code>alerts</code> (Liste, z. B. <code>["open"]</code>) mit <code>lastAlert</code>, <code>lastPressed</code> (Taster),
+            <code>meterState</code> und <code>meterChanges</code> (Stromzähler).</dd>
+        <dt>raw <span class="property-type">object</span></dt>
+        <dd>Die unveränderte Einheit aus <code>/overview</code>.</dd>
+        <dt>device <span class="property-type">object</span></dt>
+        <dd>Das zugehörige Gerät (unverändert).</dd>
+        <dt>topic <span class="property-type">string</span></dt>
+        <dd>Name der Einheit.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Eine Nachricht je Einheit, eine Abfrage an die Box je Lesevorgang. Das Recht <b>Smart Home</b>
+       genügt. Ist ein globaler Schlüssel eingetragen, liegen die Werte des letzten Lesens im globalen
+       Kontext als Objekt nach UID (<code>payload</code>, <code>readAt</code>).</p>
+</script>

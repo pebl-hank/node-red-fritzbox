@@ -1,0 +1,27 @@
+{
+    "fritz-contact": {
+        "paletteName": "Name for number",
+        "label": {
+            "box": "FRITZ!Box",
+            "phonebook": "Phonebook",
+            "countryCode": "Country code",
+            "areaCode": "Area code",
+            "maxAge": "Reload after",
+            "minutes": "minutes",
+            "name": "Name"
+        },
+        "tip": "Phonebook: empty = all. Country and area code (e.g. <code>49</code> and <code>30</code>) make different spellings of a number comparable. The FRITZ!Box user needs the right for <b>voice messages, fax messages, FRITZ!App Fon and call list</b>.",
+        "status": {
+            "noBox": "no box configured",
+            "asking": "asking the box",
+            "error": "error",
+            "found": "found",
+            "notFound": "not found",
+            "noPhonebook": "phonebook not readable"
+        },
+        "errors": {
+            "noPhonebook": "Phonebook not readable, call passed on without names: __message__",
+            "invalidInput": "msg.payload must be a phone number or an event of the call monitor."
+        }
+    }
+}

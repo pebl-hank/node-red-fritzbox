@@ -1,0 +1,212 @@
+[
+    {
+        "id": "ex4tab",
+        "type": "tab",
+        "label": "FRITZ! control"
+    },
+    {
+        "id": "ex4box",
+        "type": "fritz-rest-box",
+        "name": "FRITZ!Box",
+        "host": "fritz.box",
+        "protocol": "http",
+        "allowSelfSigned": false,
+        "timeout": 15,
+        "allowWrite": false
+    },
+    {
+        "id": "ex4c1",
+        "type": "comment",
+        "z": "ex4tab",
+        "name": "Change thermostats and sockets (writes to the box!)",
+        "info": "Nothing happens until you\n1. tick 'Allow writing' in the FRITZ!Box config node and\n2. choose a unit in each control node ('Load units from box' after the first deploy).\n\nSet point, boost, window open, on/off: right Smart Home. Comfort/reduced temperature and weekly schedules: right FRITZ!Box settings. The output shows the state after the change.",
+        "x": 260,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "ex4inj1",
+        "type": "inject",
+        "z": "ex4tab",
+        "name": "21 °C",
+        "props": [
+            {
+                "p": "payload",
+                "v": "21",
+                "vt": "num"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "ex4set"
+            ]
+        ]
+    },
+    {
+        "id": "ex4inj2",
+        "type": "inject",
+        "z": "ex4tab",
+        "name": "off (frost protection)",
+        "props": [
+            {
+                "p": "payload",
+                "v": "off",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "ex4set"
+            ]
+        ]
+    },
+    {
+        "id": "ex4set",
+        "type": "fritz-rest-control",
+        "z": "ex4tab",
+        "name": "",
+        "box": "ex4box",
+        "unit": "",
+        "action": "setPoint",
+        "defaultMinutes": 30,
+        "x": 420,
+        "y": 120,
+        "wires": [
+            [
+                "ex4dbg"
+            ]
+        ]
+    },
+    {
+        "id": "ex4inj3",
+        "type": "inject",
+        "z": "ex4tab",
+        "name": "boost 30 min",
+        "props": [
+            {
+                "p": "payload",
+                "v": "true",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 200,
+        "wires": [
+            [
+                "ex4boost"
+            ]
+        ]
+    },
+    {
+        "id": "ex4inj4",
+        "type": "inject",
+        "z": "ex4tab",
+        "name": "end boost",
+        "props": [
+            {
+                "p": "payload",
+                "v": "false",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 240,
+        "wires": [
+            [
+                "ex4boost"
+            ]
+        ]
+    },
+    {
+        "id": "ex4boost",
+        "type": "fritz-rest-control",
+        "z": "ex4tab",
+        "name": "",
+        "box": "ex4box",
+        "unit": "",
+        "action": "boost",
+        "defaultMinutes": 30,
+        "x": 420,
+        "y": 220,
+        "wires": [
+            [
+                "ex4dbg"
+            ]
+        ]
+    },
+    {
+        "id": "ex4inj5",
+        "type": "inject",
+        "z": "ex4tab",
+        "name": "toggle socket",
+        "props": [
+            {
+                "p": "payload",
+                "v": "toggle",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 300,
+        "wires": [
+            [
+                "ex4sock"
+            ]
+        ]
+    },
+    {
+        "id": "ex4sock",
+        "type": "fritz-rest-control",
+        "z": "ex4tab",
+        "name": "",
+        "box": "ex4box",
+        "unit": "",
+        "action": "onOff",
+        "defaultMinutes": 30,
+        "x": 420,
+        "y": 300,
+        "wires": [
+            [
+                "ex4dbg"
+            ]
+        ]
+    },
+    {
+        "id": "ex4dbg",
+        "type": "debug",
+        "z": "ex4tab",
+        "name": "state after change",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 680,
+        "y": 200,
+        "wires": []
+    }
+]

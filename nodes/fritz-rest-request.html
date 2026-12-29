@@ -1,0 +1,59 @@
+<script type="text/javascript">
+    RED.nodes.registerType('fritz-rest-request', {
+        category: 'FRITZ!Box',
+        color: '#e2d96e',
+        defaults: {
+            name: { value: '' },
+            box: { value: '', type: 'fritz-rest-box', required: true },
+            method: { value: 'GET' },
+            path: {
+                value: '/overview',
+                validate: function (value) {
+                    // Empty: the path comes from msg.path.
+                    return !value || (value.startsWith('/') && value.indexOf('..') < 0);
+                },
+            },
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: 'white-globe.svg',
+        paletteLabel: 'fritz request',
+        label: function () {
+            const method = this.method === 'msg' ? '' : (this.method || 'GET') + ' ';
+            return this.name || (method + (this.path || 'msg.path'));
+        },
+        labelStyle: function () {
+            return this.name ? 'node_label_italic' : '';
+        },
+        oneditprepare: function () {
+            // Nodes of older versions have no method yet.
+            $('#node-input-method').val(this.method || 'GET');
+        },
+    });
+</script>
+
+<script type="text/html" data-template-name="fritz-rest-request">
+    <div class="form-row">
+        <label for="node-input-box"><i class="fa fa-server"></i> <span data-i18n="fritz-rest-request.label.box"></span></label>
+        <input type="text" id="node-input-box">
+    </div>
+    <div class="form-row">
+        <label for="node-input-method"><i class="fa fa-exchange"></i> <span data-i18n="fritz-rest-request.label.method"></span></label>
+        <select id="node-input-method" style="width:70%;">
+            <option value="GET" data-i18n="fritz-rest-request.methods.GET"></option>
+            <option value="PUT" data-i18n="fritz-rest-request.methods.PUT"></option>
+            <option value="POST" data-i18n="fritz-rest-request.methods.POST"></option>
+            <option value="DELETE" data-i18n="fritz-rest-request.methods.DELETE"></option>
+            <option value="msg" data-i18n="fritz-rest-request.methods.msg"></option>
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="node-input-path"><i class="fa fa-road"></i> <span data-i18n="fritz-rest-request.label.path"></span></label>
+        <input type="text" id="node-input-path" placeholder="/overview">
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="fritz-rest-request.label.name"></span></label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-tips" data-i18n="[html]fritz-rest-request.tip"></div>
+</script>

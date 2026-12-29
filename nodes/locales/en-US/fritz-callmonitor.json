@@ -1,0 +1,26 @@
+{
+    "fritz-callmonitor": {
+        "paletteName": "Call monitor",
+        "label": {
+            "box": "FRITZ!Box",
+            "port": "Port",
+            "topic": "Topic",
+            "name": "Name"
+        },
+        "tip": "The call monitor must be switched on once at the FRITZ!Box: dial <code>#96*5*</code> on a connected phone (<code>#96*4*</code> switches it off). No user or password needed.",
+        "outputs": {
+            "call": "call event"
+        },
+        "status": {
+            "noBox": "no box configured",
+            "connecting": "connecting",
+            "connected": "connected",
+            "disconnected": "disconnected, trying again"
+        },
+        "errors": {
+            "closedByBox": "connection closed by the box",
+            "refused": "The box refuses the call monitor connection. Is it switched on? Dial #96*5* on a connected phone. The node keeps trying. (__message__)",
+            "disconnected": "Call monitor not connected, the node keeps trying: __message__"
+        }
+    }
+}

@@ -1,0 +1,30 @@
+<script type="text/html" data-help-name="fritz-calllist">
+    <p>Reads the call list of the FRITZ!Box. Any message starts it.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>days, max <span class="property-type">number</span></dt>
+        <dd>Limits, only if the field in the node is empty.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">array</span></dt>
+        <dd>List of calls, newest first, each with:</dd>
+        <dt>type <span class="property-type">string</span></dt>
+        <dd><code>INBOUND</code>, <code>MISSED</code>, <code>OUTBOUND</code>, <code>REJECTED</code>, or <code>INBOUND_ACTIVE</code> / <code>OUTBOUND_ACTIVE</code> while the call is running.</dd>
+        <dt>timestamp <span class="property-type">string</span></dt>
+        <dd><code>DD.MM.YY HH:MM</code>, as sent by the box.</dd>
+        <dt>caller, callee, name <span class="property-type">string</span></dt>
+        <dd>Numbers, and the name if the box knows it.</dd>
+        <dt>ownNumber, numberType, device, extension <span class="property-type">string</span></dt>
+        <dd>Own number, its kind (e.g. <code>sip</code>) and telephone used.</dd>
+        <dt>durationMinutes <span class="property-type">number</span></dt>
+        <dd>Length in minutes, rounded up by the box.</dd>
+        <dt>messagePath <span class="property-type">string</span></dt>
+        <dd>Path of an answering machine or fax message, otherwise empty.</dd>
+        <dt>id <span class="property-type">string</span></dt>
+        <dd>Number of the entry.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Only reads.</p>
+    <p>The FRITZ!Box user needs the right for <b>voice messages, fax messages, FRITZ!App Fon and call list</b>.</p>
+</script>

@@ -1,0 +1,27 @@
+{
+    "fritz-contact": {
+        "paletteName": "Name zur Nummer",
+        "label": {
+            "box": "FRITZ!Box",
+            "phonebook": "Telefonbuch",
+            "countryCode": "Landesvorwahl",
+            "areaCode": "Ortsvorwahl",
+            "maxAge": "Neu laden nach",
+            "minutes": "Minuten",
+            "name": "Name"
+        },
+        "tip": "Telefonbuch: leer = alle. Mit Landes- und Ortsvorwahl (z. B. <code>49</code> und <code>30</code>) werden verschiedene Schreibweisen einer Nummer vergleichbar. Der FRITZ!Box-Benutzer braucht das Recht für <b>Sprachnachrichten, Faxnachrichten, FRITZ!App Fon und Anrufliste</b>.",
+        "status": {
+            "noBox": "keine Box eingestellt",
+            "asking": "frage die Box",
+            "error": "Fehler",
+            "found": "gefunden",
+            "notFound": "nicht gefunden",
+            "noPhonebook": "Telefonbuch nicht lesbar"
+        },
+        "errors": {
+            "noPhonebook": "Telefonbuch nicht lesbar, Anruf ohne Namen weitergegeben: __message__",
+            "invalidInput": "msg.payload muss eine Rufnummer oder ein Ereignis des Anrufmonitors sein."
+        }
+    }
+}

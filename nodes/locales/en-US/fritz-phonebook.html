@@ -1,0 +1,25 @@
+<script type="text/html" data-help-name="fritz-phonebook">
+    <p>Reads one phonebook of the FRITZ!Box, or all of them. Any message starts it.</p>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">array</span></dt>
+        <dd>List of contacts, each with:</dd>
+        <dt>name <span class="property-type">string</span></dt>
+        <dd>Name of the contact.</dd>
+        <dt>numbers <span class="property-type">array</span></dt>
+        <dd>Numbers as <code>{number, type, isPreferred, quickDial, vanity}</code>.</dd>
+        <dt>emails <span class="property-type">array</span></dt>
+        <dd>E-mail addresses.</dd>
+        <dt>isImportant <span class="property-type">boolean</span></dt>
+        <dd>Marked as important person.</dd>
+        <dt>imagePath <span class="property-type">string</span></dt>
+        <dd>Path of the picture on the box, otherwise empty.</dd>
+        <dt>doorPhone <span class="property-type">object</span></dt>
+        <dd><code>{videoUrl, openKey}</code> of a door phone, otherwise <code>null</code>.</dd>
+        <dt>phonebookId, phonebookName, uniqueId <span class="property-type">string</span></dt>
+        <dd>Where the contact is stored.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Only reads.</p>
+    <p>The FRITZ!Box user needs the right for <b>voice messages, fax messages, FRITZ!App Fon and call list</b>.</p>
+</script>

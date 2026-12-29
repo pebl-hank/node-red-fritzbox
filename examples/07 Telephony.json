@@ -1,0 +1,169 @@
+[
+    {
+        "id": "ex7tab",
+        "type": "tab",
+        "label": "FRITZ! telephony"
+    },
+    {
+        "id": "ex7box",
+        "type": "fritz-rest-box",
+        "name": "FRITZ!Box",
+        "host": "fritz.box",
+        "protocol": "http",
+        "allowSelfSigned": false,
+        "timeout": 15
+    },
+    {
+        "id": "ex7c1",
+        "type": "comment",
+        "z": "ex7tab",
+        "name": "Who is calling? Call list, phonebook (only reads)",
+        "info": "Enter user and password in the config node. The user needs the right for voice messages, fax messages,\nFRITZ!App Fon and call list. Enter your own area code in the node \"fritz contact\".",
+        "x": 230,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "ex7call",
+        "type": "fritz-callmonitor",
+        "z": "ex7tab",
+        "name": "",
+        "box": "ex7box",
+        "port": 1012,
+        "topic": "",
+        "x": 140,
+        "y": 120,
+        "wires": [
+            [
+                "ex7name"
+            ]
+        ]
+    },
+    {
+        "id": "ex7name",
+        "type": "fritz-contact",
+        "z": "ex7tab",
+        "name": "",
+        "box": "ex7box",
+        "phonebook": "",
+        "countryCode": "49",
+        "areaCode": "",
+        "maxAge": 60,
+        "x": 350,
+        "y": 120,
+        "wires": [
+            [
+                "ex7dbg1"
+            ]
+        ]
+    },
+    {
+        "id": "ex7dbg1",
+        "type": "debug",
+        "z": "ex7tab",
+        "name": "call with names",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 580,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "ex7in2",
+        "type": "inject",
+        "z": "ex7tab",
+        "name": "calls of the last 7 days",
+        "props": [],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 170,
+        "y": 200,
+        "wires": [
+            [
+                "ex7list"
+            ]
+        ]
+    },
+    {
+        "id": "ex7list",
+        "type": "fritz-calllist",
+        "z": "ex7tab",
+        "name": "",
+        "box": "ex7box",
+        "days": "7",
+        "max": "",
+        "x": 390,
+        "y": 200,
+        "wires": [
+            [
+                "ex7dbg2"
+            ]
+        ]
+    },
+    {
+        "id": "ex7dbg2",
+        "type": "debug",
+        "z": "ex7tab",
+        "name": "call list",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 580,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ex7in3",
+        "type": "inject",
+        "z": "ex7tab",
+        "name": "read phonebook",
+        "props": [],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 150,
+        "y": 280,
+        "wires": [
+            [
+                "ex7book"
+            ]
+        ]
+    },
+    {
+        "id": "ex7book",
+        "type": "fritz-phonebook",
+        "z": "ex7tab",
+        "name": "",
+        "box": "ex7box",
+        "phonebook": "0",
+        "x": 390,
+        "y": 280,
+        "wires": [
+            [
+                "ex7dbg3"
+            ]
+        ]
+    },
+    {
+        "id": "ex7dbg3",
+        "type": "debug",
+        "z": "ex7tab",
+        "name": "contacts",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 580,
+        "y": 280,
+        "wires": []
+    }
+]

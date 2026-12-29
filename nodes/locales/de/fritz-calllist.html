@@ -1,0 +1,30 @@
+<script type="text/html" data-help-name="fritz-calllist">
+    <p>Liest die Anrufliste der FRITZ!Box. Jede Nachricht löst das Lesen aus.</p>
+    <h3>Eingaben</h3>
+    <dl class="message-properties">
+        <dt>days, max <span class="property-type">number</span></dt>
+        <dd>Grenzen, nur wenn das Feld im Node leer ist.</dd>
+    </dl>
+    <h3>Ausgaben</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">array</span></dt>
+        <dd>Liste der Anrufe, neueste zuerst, jeweils mit:</dd>
+        <dt>type <span class="property-type">string</span></dt>
+        <dd><code>INBOUND</code> (angenommen), <code>MISSED</code> (verpasst), <code>OUTBOUND</code> (ausgehend), <code>REJECTED</code> (abgewiesen), bei laufendem Gespräch <code>INBOUND_ACTIVE</code> / <code>OUTBOUND_ACTIVE</code>.</dd>
+        <dt>timestamp <span class="property-type">string</span></dt>
+        <dd><code>TT.MM.JJ HH:MM</code>, wie von der Box gesendet.</dd>
+        <dt>caller, callee, name <span class="property-type">string</span></dt>
+        <dd>Nummern und der Name, falls die Box ihn kennt.</dd>
+        <dt>ownNumber, numberType, device, extension <span class="property-type">string</span></dt>
+        <dd>Eigene Nummer, ihre Art (z. B. <code>sip</code>) und benutztes Telefon.</dd>
+        <dt>durationMinutes <span class="property-type">number</span></dt>
+        <dd>Dauer in Minuten, von der Box aufgerundet.</dd>
+        <dt>messagePath <span class="property-type">string</span></dt>
+        <dd>Pfad einer Nachricht vom Anrufbeantworter oder Fax, sonst leer.</dd>
+        <dt>id <span class="property-type">string</span></dt>
+        <dd>Nummer des Eintrags.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Liest nur.</p>
+    <p>Der FRITZ!Box-Benutzer braucht das Recht für <b>Sprachnachrichten, Faxnachrichten, FRITZ!App Fon und Anrufliste</b>.</p>
+</script>

@@ -1,0 +1,47 @@
+{
+  "name": "@pebl-hank/node-red-fritzbox",
+  "version": "0.3.2",
+  "description": "Node-RED nodes for the FRITZ!Box: Smart Home REST API of FRITZ!OS 8 (heating, sockets, lamps, blinds, weekly schedules), call monitor, call list, phonebook and TR-064",
+  "private": true,
+  "license": "MIT",
+  "keywords": [
+    "node-red",
+    "fritzbox",
+    "fritz",
+    "smarthome",
+    "thermostat",
+    "rest-api",
+    "callmonitor",
+    "phonebook",
+    "tr-064"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "node-red": {
+    "version": ">=3.0.0",
+    "nodes": {
+      "fritz-rest-box": "nodes/fritz-rest-box.js",
+      "fritz-rest-request": "nodes/fritz-rest-request.js",
+      "fritz-rest-schedule": "nodes/fritz-rest-schedule.js",
+      "fritz-rest-overview": "nodes/fritz-rest-overview.js",
+      "fritz-rest-control": "nodes/fritz-rest-control.js",
+      "fritz-callmonitor": "nodes/fritz-callmonitor.js",
+      "fritz-calllist": "nodes/fritz-calllist.js",
+      "fritz-phonebook": "nodes/fritz-phonebook.js",
+      "fritz-contact": "nodes/fritz-contact.js",
+      "fritz-tr064": "nodes/fritz-tr064.js"
+    }
+  },
+  "files": [
+    "lib/",
+    "nodes/",
+    "examples/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test --test-force-exit \"test/*.test.js\""
+  }
+}

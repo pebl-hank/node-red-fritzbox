@@ -1,0 +1,30 @@
+<script type="text/html" data-help-name="fritz-callmonitor">
+    <p>Sends a message for every incoming, outgoing, answered and ended call of the FRITZ!Box. Listens only.</p>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload.type <span class="property-type">string</span></dt>
+        <dd><code>INBOUND</code> (it rings), <code>OUTBOUND</code> (someone dials), <code>CONNECT</code> (answered),
+            <code>DISCONNECT</code> (ended), <code>MISSED</code> (incoming call not answered),
+            <code>UNREACHED</code> (outgoing call not answered).</dd>
+        <dt>payload.timestamp <span class="property-type">string</span></dt>
+        <dd>Time of the event as sent by the box: <code>DD.MM.YY HH:MM:SS</code>.</dd>
+        <dt>payload.caller, payload.callee <span class="property-type">string</span></dt>
+        <dd>Number of the caller and of the called person. <code>caller</code> is empty if the number is withheld.</dd>
+        <dt>payload.duration <span class="property-type">string</span></dt>
+        <dd>Length of the call in seconds, only at the end of a call.</dd>
+        <dt>payload.extension <span class="property-type">string</span></dt>
+        <dd>Extension used at the box, for outgoing and answered calls.</dd>
+        <dt>payload.id <span class="property-type">string</span></dt>
+        <dd>Number of the connection; the same for all events of one call.</dd>
+        <dt>topic <span class="property-type">string</span></dt>
+        <dd>The topic set in the node.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Switch the call monitor on once: dial <code>#96*5*</code> on a phone connected to the box
+       (<code>#96*4*</code> switches it off again). Until then the box refuses the connection.</p>
+    <p>Only the address of the config node is used; no login takes place. After a restart of the box or a network
+       failure the node connects again by itself, first after 5 seconds, then less often (at most every
+       5 minutes). Calls during that time are not reported later.</p>
+    <p>The fields are the same as in the node <code>fritzbox-callmonitor</code> of
+       <code>node-red-contrib-fritz</code>.</p>
+</script>

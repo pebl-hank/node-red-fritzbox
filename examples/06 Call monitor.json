@@ -1,0 +1,96 @@
+[
+    {
+        "id": "ex6tab",
+        "type": "tab",
+        "label": "FRITZ! call monitor"
+    },
+    {
+        "id": "ex6box",
+        "type": "fritz-rest-box",
+        "name": "FRITZ!Box",
+        "host": "fritz.box",
+        "protocol": "http",
+        "allowSelfSigned": false,
+        "timeout": 15
+    },
+    {
+        "id": "ex6c1",
+        "type": "comment",
+        "z": "ex6tab",
+        "name": "Call monitor (listens only)",
+        "info": "Switch the call monitor on once: dial #96*5* on a phone connected to the FRITZ!Box.\nOnly the address of the config node is needed, no user and no password.",
+        "x": 180,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "ex6call",
+        "type": "fritz-callmonitor",
+        "z": "ex6tab",
+        "name": "",
+        "box": "ex6box",
+        "port": 1012,
+        "topic": "",
+        "x": 160,
+        "y": 120,
+        "wires": [
+            [
+                "ex6dbg1",
+                "ex6sw"
+            ]
+        ]
+    },
+    {
+        "id": "ex6dbg1",
+        "type": "debug",
+        "z": "ex6tab",
+        "name": "every event",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 430,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "ex6sw",
+        "type": "switch",
+        "z": "ex6tab",
+        "name": "only missed calls",
+        "property": "payload.type",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "MISSED",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 430,
+        "y": 160,
+        "wires": [
+            [
+                "ex6dbg2"
+            ]
+        ]
+    },
+    {
+        "id": "ex6dbg2",
+        "type": "debug",
+        "z": "ex6tab",
+        "name": "missed call from",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload.caller",
+        "targetType": "msg",
+        "x": 670,
+        "y": 160,
+        "wires": []
+    }
+]

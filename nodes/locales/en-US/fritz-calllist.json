@@ -1,0 +1,17 @@
+{
+    "fritz-calllist": {
+        "paletteName": "Call list",
+        "label": {
+            "box": "FRITZ!Box",
+            "days": "Days",
+            "max": "Entries",
+            "name": "Name"
+        },
+        "tip": "Limits: calls of the last days and highest number of entries; empty = all. The FRITZ!Box user needs the right for <b>voice messages, fax messages, FRITZ!App Fon and call list</b>.",
+        "status": {
+            "noBox": "no box configured",
+            "asking": "asking the box",
+            "error": "error"
+        }
+    }
+}

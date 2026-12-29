@@ -1,0 +1,31 @@
+<script type="text/html" data-help-name="fritz-rest-request">
+    <p>Ruft einen beliebigen Pfad der FRITZ! Smart-Home-REST-API auf: lesen (GET) und, wenn erlaubt, ändern (PUT, POST) oder löschen (DELETE).</p>
+    <h3>Eingaben</h3>
+    <dl class="message-properties">
+        <dt class="optional">path <span class="property-type">string</span></dt>
+        <dd>Pfad relativ zu <code>/api/v0/smarthome</code>; hat beim Lesen Vorrang vor dem Pfad im Node,
+            sonst zählt er nur, wenn der Pfad im Node leer ist.</dd>
+        <dt class="optional">payload <span class="property-type">object</span></dt>
+        <dd>Bei PUT und POST: was gesendet wird, im Format der API. Es wird ungeprüft gesendet.</dd>
+        <dt class="optional">method <span class="property-type">string</span></dt>
+        <dd>Nur wirksam, wenn die Methode im Node „aus msg.method“ ist.</dd>
+    </dl>
+    <h3>Ausgaben</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Die Antwort der Box als JSON (unverändert).</dd>
+        <dt>statusCode <span class="property-type">number</span></dt>
+        <dd>HTTP-Status der Antwort.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Beispiele: <code>/overview</code> (alles), <code>/overview/units</code>,
+       <code>/overview/devices/{UID}</code>, <code>/configuration/units/{UID}</code> (Wochenplan, braucht
+       mehr Rechte). UIDs mit Leerzeichen URL-kodieren (<code>%20</code>).</p>
+    <p>Sonderpfad <code>/boxinfo</code>: Modell und FRITZ!OS-Version der Box, z. B.
+       <code>{model: "FRITZ!Box 4690", version: "8.51"}</code>. Braucht keine Anmeldung.</p>
+    <p>PUT und POST brauchen <b>Schreiben erlauben</b> im Config-Node, DELETE zusätzlich <b>Auch Löschen erlauben</b>.
+       Geräte zurücksetzen ist nie möglich. Für übliche Änderungen <code>fritz-rest-control</code> nehmen: Er prüft die Werte.</p>
+    <p>Bei einer Fehlerantwort (z. B. HTTP 400 mit Fehler 3001 = keine Rechte) wird nichts gesendet; der
+       Fehler geht an einen Catch-Node, mit <code>msg.payload</code>, <code>msg.statusCode</code> und
+       <code>msg.errorCode</code>.</p>
+</script>

@@ -1,0 +1,146 @@
+<script type="text/javascript">
+    (function () {
+        /** Text in the editor language. RED._ alone does not find the texts of a node. */
+        function translate(key, params) {
+            return RED.nodes.getType('fritz-rest-box')._(key, params);
+        }
+
+        /** Show the result lines of "Test connection" below the button. */
+        function showTestResult(container, result) {
+            container.empty();
+            const colors = { ok: '#3c763d', warn: '#8a6d3b', error: '#a94442' };
+            const icons = { ok: 'fa-check', warn: 'fa-exclamation-triangle', error: 'fa-times' };
+            result.results.forEach(function (line) {
+                const text = translate('fritz-rest-box.test.' + line.key, line.params);
+                $('<div>')
+                    .css({ color: colors[line.level], margin: '2px 0' })
+                    .append($('<i class="fa">').addClass(icons[line.level]).css('width', '16px'))
+                    .append($('<span>').text(' ' + text))
+                    .appendTo(container);
+            });
+        }
+
+        /** Send the current dialog values to the runtime and show the answer. */
+        function runConnectionTest(node) {
+            const container = $('#fritz-rest-box-test-result');
+            container.text(translate('fritz-rest-box.test.running'));
+            $.ajax({
+                url: 'fritz-rest-box/test',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    id: node.id,
+                    host: $('#node-config-input-host').val(),
+                    protocol: $('#node-config-input-protocol').val(),
+                    allowSelfSigned: $('#node-config-input-allowSelfSigned').is(':checked'),
+                    timeout: $('#node-config-input-timeout').val(),
+                    username: $('#node-config-input-username').val(),
+                    password: $('#node-config-input-password').val(),
+                }),
+                success: function (result) { showTestResult(container, result); },
+                error: function (xhr) {
+                    container.text(translate('fritz-rest-box.test.requestFailed', { status: xhr.status }));
+                },
+            });
+        }
+
+        RED.nodes.registerType('fritz-rest-box', {
+            category: 'config',
+            defaults: {
+                name: { value: '' },
+                host: { value: '', required: true },
+                protocol: { value: 'http' },
+                allowSelfSigned: { value: false },
+                timeout: { value: 15, validate: RED.validators.number() },
+                allowWrite: { value: false },
+                allowDelete: { value: false },
+                allowTr064Write: { value: false },
+                tr064Port: { value: '', validate: RED.validators.number(true) },
+            },
+            credentials: {
+                username: { type: 'text' },
+                password: { type: 'password' },
+            },
+            label: function () {
+                return this.name || this.host || 'FRITZ!Box';
+            },
+            oneditprepare: function () {
+                const node = this;
+                $('#node-config-input-protocol').on('change', function () {
+                    $('#fritz-rest-box-row-self-signed').toggle($(this).val() === 'https');
+                }).trigger('change');
+                // Deleting is only possible together with writing.
+                $('#node-config-input-allowWrite').on('change', function () {
+                    $('#fritz-rest-box-row-allow-delete').toggle($(this).is(':checked'));
+                }).trigger('change');
+                $('#fritz-rest-box-test-button').on('click', function () {
+                    runConnectionTest(node);
+                });
+            },
+        });
+    })();
+</script>
+
+<script type="text/html" data-template-name="fritz-rest-box">
+    <div class="form-row">
+        <label for="node-config-input-name"><i class="fa fa-tag"></i> <span data-i18n="fritz-rest-box.label.name"></span></label>
+        <input type="text" id="node-config-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-host"><i class="fa fa-globe"></i> <span data-i18n="fritz-rest-box.label.host"></span></label>
+        <input type="text" id="node-config-input-host" placeholder="fritz.box">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-protocol"><i class="fa fa-lock"></i> <span data-i18n="fritz-rest-box.label.protocol"></span></label>
+        <select id="node-config-input-protocol">
+            <option value="http">http</option>
+            <option value="https">https</option>
+        </select>
+    </div>
+    <div class="form-row" id="fritz-rest-box-row-self-signed">
+        <label>&nbsp;</label>
+        <input type="checkbox" id="node-config-input-allowSelfSigned" style="display:inline-block; width:auto; vertical-align:top;">
+        <label for="node-config-input-allowSelfSigned" style="width:auto; max-width:calc(100% - 135px);" data-i18n="fritz-rest-box.label.allowSelfSigned"></label>
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-username"><i class="fa fa-user"></i> <span data-i18n="fritz-rest-box.label.username"></span></label>
+        <input type="text" id="node-config-input-username" autocomplete="off">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-password"><i class="fa fa-key"></i> <span data-i18n="fritz-rest-box.label.password"></span></label>
+        <input type="password" id="node-config-input-password" autocomplete="new-password">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-timeout"><i class="fa fa-clock-o"></i> <span data-i18n="fritz-rest-box.label.timeout"></span></label>
+        <input type="text" id="node-config-input-timeout" style="width:80px;"> s
+    </div>
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <input type="checkbox" id="node-config-input-allowWrite" style="display:inline-block; width:auto; vertical-align:top;">
+        <label for="node-config-input-allowWrite" style="width:auto; max-width:calc(100% - 135px);" data-i18n="fritz-rest-box.label.allowWrite"></label>
+    </div>
+    <div class="form-row" id="fritz-rest-box-row-allow-delete">
+        <label>&nbsp;</label>
+        <input type="checkbox" id="node-config-input-allowDelete" style="display:inline-block; width:auto; vertical-align:top;">
+        <label for="node-config-input-allowDelete" style="width:auto; max-width:calc(100% - 135px);" data-i18n="fritz-rest-box.label.allowDelete"></label>
+    </div>
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <input type="checkbox" id="node-config-input-allowTr064Write" style="display:inline-block; width:auto; vertical-align:top;">
+        <label for="node-config-input-allowTr064Write" style="width:auto; max-width:calc(100% - 135px);" data-i18n="fritz-rest-box.label.allowTr064Write"></label>
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-tr064Port"><i class="fa fa-plug"></i> <span data-i18n="fritz-rest-box.label.tr064Port"></span></label>
+        <input type="text" id="node-config-input-tr064Port" style="width:80px;" data-i18n="[placeholder]fritz-rest-box.label.automatic">
+    </div>
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <button type="button" class="red-ui-button" id="fritz-rest-box-test-button">
+            <i class="fa fa-plug"></i> <span data-i18n="fritz-rest-box.label.testButton"></span>
+        </button>
+    </div>
+    <div class="form-row">
+        <div id="fritz-rest-box-test-result" style="margin-left:105px;"></div>
+    </div>
+    <div class="form-tips" data-i18n="[html]fritz-rest-box.tip"></div>
+</script>

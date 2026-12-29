@@ -1,0 +1,30 @@
+{
+    "fritz-tr064": {
+        "label": {
+            "box": "FRITZ!Box",
+            "service": "Service",
+            "action": "Action",
+            "name": "Name",
+            "load": "Load from box",
+            "fromMessage": "– from the message –",
+            "inputs": "Input (msg.payload):",
+            "outputs": "Output:",
+            "changes": "* May change something: “Allow TR-064 changes” must be ticked in the config node."
+        },
+        "tip": "“Load from box” needs a deployed config node. An empty selection is filled by <code>msg.service</code> and <code>msg.action</code>.",
+        "load": {
+            "running": "Loading …",
+            "chooseBox": "Please choose a box first.",
+            "notDeployed": "Deploy the config node first.",
+            "failed": "Not loaded: __message__"
+        },
+        "errors": {
+            "nothingChosen": "No service or action chosen, neither in the node nor in msg.service and msg.action."
+        },
+        "status": {
+            "noBox": "no box configured",
+            "asking": "asking the box",
+            "error": "error"
+        }
+    }
+}

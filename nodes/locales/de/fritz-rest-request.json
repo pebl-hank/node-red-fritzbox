@@ -1,0 +1,36 @@
+{
+    "fritz-rest-request": {
+        "label": {
+            "box": "FRITZ!Box",
+            "method": "Methode",
+            "path": "Pfad",
+            "name": "Name"
+        },
+        "tip": "Pfad relativ zu <code>/api/v0/smarthome</code>, z. B. <code>/overview</code> oder <code>/overview/units</code>. <code>msg.path</code> hat beim Lesen Vorrang, beim Ändern und Löschen nicht. Ändern braucht „Schreiben erlauben“ im Config-Node, Löschen zusätzlich „Auch Löschen erlauben“.",
+        "methods": {
+            "GET": "GET – lesen",
+            "PUT": "PUT – ändern",
+            "POST": "POST – anlegen / auslösen",
+            "DELETE": "DELETE – löschen",
+            "msg": "– aus msg.method –"
+        },
+        "status": {
+            "noBox": "keine Box eingestellt",
+            "loggingIn": "melde an",
+            "connected": "verbunden",
+            "loginStopped": "Anmeldung fehlgeschlagen – neu deployen",
+            "error": "Fehler"
+        },
+        "errors": {
+            "noBoxInfo": "Modell und FRITZ!OS-Version ließen sich nicht von der Box lesen.",
+            "readOnly": "Der Node steht auf Lesen (GET), die Nachricht verlangt aber __method__. Die Methode im Node wählen.",
+            "unknownMethod": "Unbekannte Methode „__method__“: GET, PUT, POST oder DELETE.",
+            "invalidBody": "__method__ braucht ein Objekt in msg.payload.",
+            "writeNotAllowed": "Schreiben ist für diese Box nicht erlaubt. Im FRITZ!Box-Config-Node „Schreiben erlauben“ ankreuzen.",
+            "deleteNotAllowed": "Löschen ist für diese Box nicht erlaubt. Im FRITZ!Box-Config-Node „Auch Löschen erlauben“ ankreuzen.",
+            "resetBlocked": "Zurücksetzen ist mit dieser Palette nie möglich.",
+            "invalidPath": "Ungültiger Pfad „__path__“ – muss mit „/“ beginnen und relativ zu /api/v0/smarthome sein.",
+            "httpError": "HTTP __status__ (Fehler __code__) für __path__"
+        }
+    }
+}

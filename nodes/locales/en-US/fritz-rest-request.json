@@ -1,0 +1,36 @@
+{
+    "fritz-rest-request": {
+        "label": {
+            "box": "FRITZ!Box",
+            "method": "Method",
+            "path": "Path",
+            "name": "Name"
+        },
+        "tip": "Path relative to <code>/api/v0/smarthome</code>, e.g. <code>/overview</code> or <code>/overview/units</code>. <code>msg.path</code> overrides it when reading, but not when changing or deleting. Changing needs “Allow writing” in the config node, deleting also “Also allow deleting”.",
+        "methods": {
+            "GET": "GET – read",
+            "PUT": "PUT – change",
+            "POST": "POST – create / trigger",
+            "DELETE": "DELETE – delete",
+            "msg": "– from msg.method –"
+        },
+        "status": {
+            "noBox": "no box configured",
+            "loggingIn": "logging in",
+            "connected": "connected",
+            "loginStopped": "login failed – redeploy",
+            "error": "error"
+        },
+        "errors": {
+            "noBoxInfo": "Model and FRITZ!OS version could not be read from the box.",
+            "readOnly": "This node is set to read (GET), but the message asks for __method__. Choose the method in the node.",
+            "unknownMethod": "Unknown method “__method__”: GET, PUT, POST or DELETE.",
+            "invalidBody": "__method__ needs an object in msg.payload.",
+            "writeNotAllowed": "Writing is not allowed for this box. Tick “Allow writing” in the FRITZ!Box config node.",
+            "deleteNotAllowed": "Deleting is not allowed for this box. Tick “Also allow deleting” in the FRITZ!Box config node.",
+            "resetBlocked": "Resetting is never possible with this palette.",
+            "invalidPath": "Invalid path \"__path__\" – must start with \"/\" and be relative to /api/v0/smarthome.",
+            "httpError": "HTTP __status__ (error __code__) for __path__"
+        }
+    }
+}

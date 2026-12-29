@@ -1,0 +1,42 @@
+<script type="text/javascript">
+    RED.nodes.registerType('fritz-calllist', {
+        category: 'FRITZ!Box',
+        color: '#e2d96e',
+        defaults: {
+            name: { value: '' },
+            box: { value: '', type: 'fritz-rest-box', required: true },
+            days: { value: '', validate: RED.validators.number(true) },
+            max: { value: '', validate: RED.validators.number(true) },
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: 'font-awesome/fa-list-alt',
+        paletteLabel: 'fritz calllist',
+        label: function () {
+            return this.name || this._('fritz-calllist.paletteName');
+        },
+        labelStyle: function () {
+            return this.name ? 'node_label_italic' : '';
+        },
+    });
+</script>
+
+<script type="text/html" data-template-name="fritz-calllist">
+    <div class="form-row">
+        <label for="node-input-box"><i class="fa fa-server"></i> <span data-i18n="fritz-calllist.label.box"></span></label>
+        <input type="text" id="node-input-box">
+    </div>
+    <div class="form-row">
+        <label for="node-input-days"><i class="fa fa-calendar"></i> <span data-i18n="fritz-calllist.label.days"></span></label>
+        <input type="text" id="node-input-days" style="width:80px;">
+    </div>
+    <div class="form-row">
+        <label for="node-input-max"><i class="fa fa-sort-numeric-asc"></i> <span data-i18n="fritz-calllist.label.max"></span></label>
+        <input type="text" id="node-input-max" style="width:80px;">
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="fritz-calllist.label.name"></span></label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-tips" data-i18n="[html]fritz-calllist.tip"></div>
+</script>

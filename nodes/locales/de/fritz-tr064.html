@@ -1,0 +1,19 @@
+<script type="text/html" data-help-name="fritz-tr064">
+    <p>Ruft eine Aktion der TR-064-Schnittstelle auf: Heimnetz, WLAN, Internetverbindung, Telefonie und mehr.</p>
+    <h3>Eingaben</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Werte für die Aktion, z. B. <code>{"NewMACAddress": "…"}</code>. Bei Aktionen ohne Eingabe nicht nötig.</dd>
+        <dt>service, action <span class="property-type">string</span></dt>
+        <dd>Nur wenn im Node nichts gewählt ist, z. B. <code>Hosts:1</code> und <code>GetSpecificHostEntry</code>.</dd>
+    </dl>
+    <h3>Ausgaben</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Ausgabewerte der Aktion; Zahlen und true/false im passenden Typ.</dd>
+        <dt>errorCode <span class="property-type">number</span></dt>
+        <dd>Für den Catch-Node: Fehlercode der Box, z. B. 714 = kein solcher Eintrag, 606 = Recht fehlt.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Aktionen, die mit <code>Get</code> beginnen, sind immer möglich. Alle anderen brauchen das Häkchen <b>TR-064-Änderungen erlauben</b> im Config-Node. Das Zurücksetzen auf Werkseinstellungen ist nie möglich. Manche Aktionen verlangen eine Bestätigung an der Box (zweiter Faktor); sie enden mit einem Fehler. Manche Antworten enthalten Geheimes, z. B. den WLAN-Schlüssel: nicht ins Log geben. Nach einer abgelehnten Anmeldung folgt bis zum nächsten Deploy kein weiterer Versuch.</p>
+</script>

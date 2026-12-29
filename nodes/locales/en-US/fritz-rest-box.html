@@ -1,0 +1,31 @@
+<script type="text/html" data-help-name="fritz-rest-box">
+    <p>One FRITZ!Box (or FRITZ!Smart Gateway) with the Smart Home REST API (FRITZ!OS 8.20 or newer).</p>
+    <h3>Properties</h3>
+    <dl class="message-properties">
+        <dt>Address <span class="property-type">string</span></dt>
+        <dd>Host name or IP address, e.g. <code>fritz.box</code> or <code>192.168.178.1</code>.</dd>
+        <dt>Protocol</dt>
+        <dd><code>http</code> inside the home network, or <code>https</code>. The box uses a self-signed
+            certificate; tick the box to accept it.</dd>
+        <dt>User / Password</dt>
+        <dd>A FRITZ!Box user with the <b>Smart Home</b> right. Reading weekly schedules
+            (<code>/configuration</code>) additionally needs the right <b>FRITZ!Box settings</b>.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>All nodes using this box share <b>one login session</b>, as recommended by the manufacturer.
+       When the session expires, the node logs in again once.</p>
+    <p>If the box rejects the login, <b>no further attempt</b> is made until the next deploy: the box
+       blocks logins for a growing time after each failure.</p>
+    <p><b>Allow writing</b> (off by default): only then can <code>fritz-rest-control</code> change
+       anything. Without it every write request is refused before it reaches the box.
+       It also applies to <code>fritz-rest-request</code>.</p>
+    <p><b>Also allow deleting</b> (off by default, only together with <i>Allow writing</i>): only then can
+       <code>fritz-rest-request</code> delete devices, groups, templates and the like. Resetting devices is never possible.</p>
+    <p><b>Allow TR-064 changes</b> (off by default, independent of the option above): only then can
+       <code>fritz-tr064</code> call actions that change something. These reach much further than Smart Home:
+       WLAN off, restart, passwords, call diversions. Resetting to factory settings is never possible.</p>
+    <p><b>TR-064 port</b>: normally empty, then 49000 is used for http and 49443 for https. In the box, access for
+       apps must be allowed (Home Network → Network → Network Settings).</p>
+    <p><b>Test connection</b> checks the FRITZ!OS version, the login, the rights and the access to
+       overview and weekly schedules, using the values currently in the dialog (only read requests).</p>
+</script>

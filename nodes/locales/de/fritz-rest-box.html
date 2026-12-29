@@ -1,0 +1,31 @@
+<script type="text/html" data-help-name="fritz-rest-box">
+    <p>Eine FRITZ!Box (oder ein FRITZ!Smart Gateway) mit der Smart-Home-REST-API (FRITZ!OS 8.20 oder neuer).</p>
+    <h3>Eigenschaften</h3>
+    <dl class="message-properties">
+        <dt>Adresse <span class="property-type">string</span></dt>
+        <dd>Hostname oder IP-Adresse, z. B. <code>fritz.box</code> oder <code>192.168.178.1</code>.</dd>
+        <dt>Protokoll</dt>
+        <dd><code>http</code> im Heimnetz oder <code>https</code>. Die Box nutzt ein selbst signiertes
+            Zertifikat; zum Akzeptieren das Häkchen setzen.</dd>
+        <dt>Benutzer / Kennwort</dt>
+        <dd>Ein FRITZ!Box-Benutzer mit dem Recht <b>Smart Home</b>. Wochenpläne lesen
+            (<code>/configuration</code>) braucht zusätzlich das Recht <b>FRITZ!Box Einstellungen</b>.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Alle Nodes dieser Box teilen sich <b>eine Anmeldung</b>, wie vom Hersteller empfohlen. Läuft die
+       Sitzung ab, meldet sich der Node einmal neu an.</p>
+    <p>Lehnt die Box die Anmeldung ab, folgt bis zum nächsten Deploy <b>kein weiterer Versuch</b>: Die Box
+       sperrt Anmeldungen nach jedem Fehlversuch länger.</p>
+    <p><b>Schreiben erlauben</b> (Standard aus): Nur dann kann <code>fritz-rest-control</code> etwas
+       ändern. Ohne Häkchen wird jede Schreibanfrage abgewiesen, bevor sie die Box erreicht.
+       Das gilt auch für <code>fritz-rest-request</code>.</p>
+    <p><b>Auch Löschen erlauben</b> (Standard aus, nur zusammen mit <i>Schreiben erlauben</i>): Nur dann kann
+       <code>fritz-rest-request</code> Geräte, Gruppen, Vorlagen usw. löschen. Geräte zurücksetzen ist nie möglich.</p>
+    <p><b>TR-064-Änderungen erlauben</b> (Standard aus, unabhängig vom Häkchen darüber): Nur dann kann
+       <code>fritz-tr064</code> Aktionen aufrufen, die etwas ändern. Sie reichen viel weiter als Smart Home:
+       WLAN aus, Neustart, Kennwörter, Rufumleitungen. Das Zurücksetzen auf Werkseinstellungen ist nie möglich.</p>
+    <p><b>TR-064-Port</b>: normalerweise leer, dann 49000 bei http und 49443 bei https. In der Box muss der Zugriff
+       für Anwendungen erlaubt sein (Heimnetz → Netzwerk → Netzwerkeinstellungen).</p>
+    <p><b>Verbindung testen</b> prüft FRITZ!OS-Version, Anmeldung, Rechte und den Zugriff auf Übersicht und
+       Wochenpläne mit den Werten, die gerade im Dialog stehen (nur lesende Anfragen).</p>
+</script>

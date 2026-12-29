@@ -1,0 +1,49 @@
+{
+    "fritz-rest-box": {
+        "label": {
+            "name": "Name",
+            "host": "Address",
+            "protocol": "Protocol",
+            "allowSelfSigned": "Accept the box's self-signed certificate",
+            "username": "User",
+            "password": "Password",
+            "timeout": "Timeout",
+            "testButton": "Test connection",
+            "allowWrite": "Allow writing (switching, set temperatures, schedules)",
+            "allowDelete": "Also allow deleting (devices, groups, templates …)",
+            "allowTr064Write": "Allow TR-064 changes (e.g. WLAN, restart)",
+            "tr064Port": "TR-064 port",
+            "automatic": "automatic"
+        },
+        "tip": "Use a FRITZ!Box user with the <b>Smart Home</b> right. Weekly schedules additionally need the right <b>FRITZ!Box settings</b> (or an app login), call list and phonebook the right for <b>voice messages, fax messages, FRITZ!App Fon and call list</b>. All nodes share one login per box; after a rejected login no further attempt is made until the next deploy.",
+        "test": {
+            "running": "Testing …",
+            "requestFailed": "Test request failed (HTTP __status__).",
+            "certificate": "Certificate not accepted (__message__). The FRITZ!Box uses a self-signed certificate: tick “Accept the box's self-signed certificate” or use http inside the home network.",
+            "unreachable": "Box not reachable: __message__",
+            "versionUnknown": "FRITZ!OS version not readable – continuing.",
+            "version_ok": "__model__, FRITZ!OS __version__.",
+            "version_untested": "__model__, FRITZ!OS __version__ – newer than tested (__newestTested__), should work.",
+            "version_limited": "__model__, FRITZ!OS __version__ – basic API only; FRITZ!OS 8.50 or newer recommended.",
+            "version_tooOld": "__model__, FRITZ!OS __version__ – too old. The Smart Home REST API needs FRITZ!OS 8.20 or newer.",
+            "loginPageMissing": "No login page – FRITZ!OS too old (below 5.50) or not a FRITZ!Box.",
+            "loginBlocked": "The box blocks logins for __blockTime__ s after earlier failures. Please wait.",
+            "loginFailed": "Login rejected – user or password wrong. The box now blocks logins for __blockTime__ s.",
+            "loginOk": "Login ok. Rights: __rights__",
+            "apiMissing": "No Smart Home REST API – FRITZ!OS 8.20 or newer needed.",
+            "overviewNoRights": "No access to Smart Home – the user needs the Smart Home right.",
+            "overviewOk": "Smart Home: __devices__ devices, __units__ units, __groups__ groups.",
+            "noUnits": "No units found, weekly schedule access not checked.",
+            "configurationOk": "Weekly schedules readable.",
+            "configurationNoRights": "Weekly schedules not readable – needs the right “FRITZ!Box settings” (or an app login).",
+            "httpError": "Unexpected answer: HTTP __status__, error __code__.",
+            "networkError": "Error: __message__",
+            "passwordMissing": "No password entered – no login attempted (an empty password would count as a failed login).",
+            "hostMissing": "Please enter the address of the box."
+        },
+        "errors": {
+            "loginStopped": "Login failed, no further attempt until redeploy: __message__",
+            "nodeTooOld": "Node.js __version__ is too old for the FRITZ! REST palette: Node.js __minimum__ or newer is needed."
+        }
+    }
+}

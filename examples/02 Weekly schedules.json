@@ -1,0 +1,92 @@
+[
+    {
+        "id": "ex2tab",
+        "type": "tab",
+        "label": "FRITZ! weekly schedules"
+    },
+    {
+        "id": "ex2box",
+        "type": "fritz-rest-box",
+        "name": "FRITZ!Box",
+        "host": "fritz.box",
+        "protocol": "http",
+        "allowSelfSigned": false,
+        "timeout": 15
+    },
+    {
+        "id": "ex2c1",
+        "type": "comment",
+        "z": "ex2tab",
+        "name": "Weekly schedules of thermostats and sockets",
+        "info": "Needs a FRITZ!Box user with the right 'FRITZ!Box settings' (the Smart Home right alone gives error 3001; 'Test connection' shows it).\n\nOutput 1: one message per unit, msg.payload.days.monday.points = switch points.\nOutput 2: only when a schedule changed since the last read (msg.previous = old schedule).",
+        "x": 220,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "ex2inj",
+        "type": "inject",
+        "z": "ex2tab",
+        "name": "read now",
+        "props": [],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "ex2sch"
+            ]
+        ]
+    },
+    {
+        "id": "ex2sch",
+        "type": "fritz-rest-schedule",
+        "z": "ex2tab",
+        "name": "",
+        "box": "ex2box",
+        "units": [],
+        "interval": 60,
+        "contextKey": "fritzSchedules",
+        "x": 320,
+        "y": 100,
+        "wires": [
+            [
+                "ex2dbg1"
+            ],
+            [
+                "ex2dbg2"
+            ]
+        ]
+    },
+    {
+        "id": "ex2dbg1",
+        "type": "debug",
+        "z": "ex2tab",
+        "name": "schedule per unit",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 560,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "ex2dbg2",
+        "type": "debug",
+        "z": "ex2tab",
+        "name": "changed schedule",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 560,
+        "y": 120,
+        "wires": []
+    }
+]

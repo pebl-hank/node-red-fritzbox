@@ -1,0 +1,61 @@
+<script type="text/html" data-help-name="fritz-rest-control">
+    <p>Changes one unit: set point, boost, window open, on/off, comfort/reduced temperature, weekly
+       schedule, holiday, summer, offset or key lock; applies templates and switches automations. <b>Acts only when a message arrives</b> – never on deploy.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload</dt>
+        <dd>The new value, depending on the action:
+            <ul>
+                <li><b>Set point / comfort / reduced</b>: °C, 8 … 28 in 0.5 steps; set point also <code>"on"</code>/<code>"off"</code></li>
+                <li><b>Raise / lower set point</b>: change in °C in 0.5 steps, e.g. <code>0.5</code> or <code>-1</code>;
+                    the result stays within 8 … 28 °C</li>
+                <li><b>Set point to comfort / reduced temperature</b>: any payload; uses the preset stored in the
+                    thermostat and does not change it</li>
+                <li><b>Boost / window open</b>: <code>true</code> (duration from the node), minutes, or <code>false</code> to end</li>
+                <li><b>On / off</b>: <code>true</code>/<code>false</code>, <code>"on"</code>/<code>"off"</code>, <code>"toggle"</code></li>
+                <li><b>Weekly schedule</b>: <code>msg.payload</code> of the schedule node (<code>days.monday.points</code> …),
+                    possibly changed, or an array of timer entries <code>{time, temperaturePreset|onOff}</code></li>
+                <li><b>Level / position</b>: 0 … 100 (%), lamps and blinds</li>
+                <li><b>Color</b>: <code>{hue: 0…359, saturation: 0…255}</code>; <b>color temperature</b>: Kelvin
+                    (lamps usually 2700 … 6500) – only if the lamp supports the mode</li>
+                <li><b>Blind</b>: <code>"up"</code>, <code>"down"</code>, <code>"stop"</code></li>
+                <li><b>Apply template / scenario</b>: any payload; the template is chosen in the node</li>
+                <li><b>Holiday periods</b>: <code>{temperature: 16, periods: [{from: "2027-02-14T15:00", to: "2027-02-20"}]}</code>,
+                    up to 4 periods; replaces all stored ones, <code>false</code> removes them. Temperature also
+                    <code>"off"</code>; without it only the periods are sent</li>
+                <li><b>Summer period</b>: <code>{from: "05-15", to: "09-15"}</code> (heating off, frost protection), <code>false</code> to end</li>
+                <li><b>Offset</b>: correction of the measured temperature, -5 … 5 °C in 0.5 steps; an external
+                    sensor set in the box is replaced</li>
+                <li><b>Key lock</b>, <b>automation</b>: <code>true</code>/<code>false</code>, <code>"on"</code>/<code>"off"</code>, <code>"toggle"</code></li>
+            </ul></dd>
+        <dt class="optional">uid <span class="property-type">string</span></dt>
+        <dd>Only used if no unit is chosen in the node.</dd>
+        <dt class="optional">ain <span class="property-type">string</span></dt>
+        <dd>Instead of <code>msg.uid</code>, for flows that work with AINs: the AIN of the unit
+            (<code>payload.ain</code> of the overview node), spaces are ignored. Only used if neither the node
+            nor <code>msg.uid</code> names a unit.</dd>
+        <dt class="optional">action <span class="property-type">string</span></dt>
+        <dd>Only used if the node's action is “from msg.action”: <code>setPoint</code>, <code>adjustSetPoint</code>,
+            <code>setPointComfort</code>, <code>setPointReduced</code>, <code>boost</code>,
+            <code>windowOpen</code>, <code>onOff</code>, <code>comfort</code>, <code>reduced</code>, <code>schedule</code>,
+            <code>level</code>, <code>color</code>, <code>colorTemperature</code>, <code>blind</code>, <code>applyTemplate</code>,
+            <code>holiday</code>, <code>summer</code>, <code>temperatureOffset</code>, <code>keyLock</code>, <code>automation</code>.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Current values of the unit after the change (same format as the overview node); for a template
+            <code>{uid, name, applied: true}</code>, for an automation <code>{uid, name, enabled}</code>.</dd>
+        <dt>request <span class="property-type">object</span></dt>
+        <dd>What was sent: <code>uid</code>, <code>action</code>, <code>value</code>, <code>path</code>, <code>body</code>.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Requires <b>Allow writing</b> in the FRITZ!Box config node; otherwise nothing is sent. Every value is
+       checked before sending. Rights: set point, boost, window open and on/off need <b>Smart Home</b>;
+       presets, weekly schedules, holiday, summer, offset and key lock need <b>FRITZ!Box settings</b>. Lamps, blinds,
+       templates and automations need <b>Smart Home</b>.</p>
+    <p>The box stores no year: <b>holiday and summer periods come back every year</b> until they are removed. The last
+       day is included. Periods must not overlap, holiday and summer neither.</p>
+    <p>A unit or action chosen in the node cannot be overridden by the message. So wiring the output of an
+       overview or schedule node (which carry <code>msg.uid</code>) into this node never switches other units.</p>
+</script>

@@ -1,0 +1,19 @@
+<script type="text/html" data-help-name="fritz-tr064">
+    <p>Calls an action of the TR-064 interface: home network, WLAN, internet connection, telephony and more.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Values for the action, e.g. <code>{"NewMACAddress": "…"}</code>. Not needed for actions without input.</dd>
+        <dt>service, action <span class="property-type">string</span></dt>
+        <dd>Only if nothing is chosen in the node, e.g. <code>Hosts:1</code> and <code>GetSpecificHostEntry</code>.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Output values of the action; numbers and true/false in the matching type.</dd>
+        <dt>errorCode <span class="property-type">number</span></dt>
+        <dd>For the catch node: error code of the box, e.g. 714 = no such entry, 606 = missing right.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Actions starting with <code>Get</code> are always possible. All others need the option <b>Allow TR-064 changes</b> in the config node. Resetting to factory settings is never possible. Some actions want a confirmation at the box (second factor); these end with an error. Some answers contain secrets, e.g. the WLAN key: do not send them to the log. After a rejected login no further attempt is made until the next deploy.</p>
+</script>

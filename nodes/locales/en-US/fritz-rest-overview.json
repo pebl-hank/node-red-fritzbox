@@ -1,0 +1,33 @@
+{
+    "fritz-rest-overview": {
+        "paletteName": "current values",
+        "label": {
+            "box": "FRITZ!Box",
+            "units": "Units",
+            "loadUnits": "Load units from box",
+            "interval": "Read every",
+            "minutes": "min (0 = only on input)",
+            "contextKey": "Global key",
+            "name": "Name"
+        },
+        "tip": "No units selected = all units. Loading the list needs a deployed box. One request per read; the Smart Home right is enough. Global key empty = nothing stored in the global context.",
+        "outputs": {
+            "values": "values per unit"
+        },
+        "units": {
+            "chooseBox": "Choose a box first.",
+            "notDeployed": "Box not deployed yet – deploy first, then load.",
+            "httpError": "Box answered HTTP __status__ (error __code__).",
+            "networkError": "Error: __message__"
+        },
+        "status": {
+            "noBox": "no box configured",
+            "reading": "reading",
+            "error": "error"
+        },
+        "errors": {
+            "busy": "Still reading, request ignored.",
+            "httpError": "HTTP __status__ (error __code__) for /overview"
+        }
+    }
+}

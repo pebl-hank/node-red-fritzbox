@@ -1,0 +1,32 @@
+<script type="text/html" data-help-name="fritz-rest-overview">
+    <p>Current values of the Smart Home units: temperature, set point, comfort/reduced temperature,
+       next switch point, boost/window open, holiday/summer, battery, on/off. Read-only.</p>
+    <h3>Inputs</h3>
+    <p>Any message starts a read. Additionally the node reads every <i>N</i> minutes
+       (first read 10 s after deploy); 0 = only on input.</p>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd><code>uid</code>, <code>ain</code>, <code>name</code>, <code>unitType</code>, <code>connected</code>,
+            <code>temperature</code> (°C) and, where the unit has them:
+            <code>setPoint</code>, <code>comfort</code>, <code>reduced</code>,
+            <code>nextChange</code> (<code>time</code> ISO, <code>celsius</code>),
+            <code>boost</code>/<code>windowOpen</code> (<code>active</code>, <code>until</code>),
+            <code>holidayActive</code>, <code>summerActive</code>, <code>on</code>,
+            <code>power</code> (W), <code>voltage</code> (V), <code>current</code> (A), <code>energy</code> (Wh),
+            <code>battery</code> (%), <code>batteryLow</code>,
+            <code>keysLocked</code>, <code>apiLocked</code>, <code>humidity</code> (%), <code>illuminance</code> (lux),
+            <code>alerts</code> (list, e.g. <code>["open"]</code>) with <code>lastAlert</code>, <code>lastPressed</code> (button),
+            <code>meterState</code> and <code>meterChanges</code> (electricity meter).</dd>
+        <dt>raw <span class="property-type">object</span></dt>
+        <dd>The unchanged unit from <code>/overview</code>.</dd>
+        <dt>device <span class="property-type">object</span></dt>
+        <dd>The device the unit belongs to (unchanged).</dd>
+        <dt>topic <span class="property-type">string</span></dt>
+        <dd>Name of the unit.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>One message per unit, one request to the box per read. Needs only the <b>Smart Home</b> right.
+       With a global key set, the values of the last read are stored in the global context as an
+       object by unit UID (<code>payload</code>, <code>readAt</code>).</p>
+</script>

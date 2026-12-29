@@ -1,0 +1,34 @@
+<script type="text/html" data-help-name="fritz-rest-schedule">
+    <p>Liest die Wochenpläne von Thermostaten und schaltbaren Steckdosen (nur lesend).</p>
+    <h3>Eingaben</h3>
+    <p>Jede Nachricht startet einen Lesevorgang. Zusätzlich liest der Node alle <i>N</i> Minuten
+       (erstes Mal 10 s nach dem Deploy); 0 = nur auf Eingang.</p>
+    <h3>Ausgaben</h3>
+    <ol class="node-ports">
+        <li>Plan je Einheit
+            <dl class="message-properties">
+                <dt>payload <span class="property-type">object</span></dt>
+                <dd><code>uid</code>, <code>name</code>, <code>unitType</code>, <code>timerMode</code>,
+                    <code>presets</code> (Komfort/Absenk in °C, Thermostate) und <code>days</code>:
+                    für <code>monday</code> … <code>sunday</code> der um Mitternacht geltende Wert
+                    (<code>atMidnight</code>) und die Schaltpunkte <code>points</code>
+                    (<code>time</code> „HH:MM“, <code>preset</code>/<code>celsius</code> oder <code>on</code>).</dd>
+                <dt>raw <span class="property-type">object</span></dt>
+                <dd>Die unveränderte Antwort von <code>/configuration/units/{UID}</code>.</dd>
+                <dt>statistics <span class="property-type">object</span></dt>
+                <dd>Wenn angekreuzt: z. B. <code>temperatures[0].values</code> (neuester Wert zuerst, Tag = alle
+                    15 min) mit <code>approximateTimes</code>; <code>null</code>, wenn die Einheit keine hat. Hinweis:
+                    Bei Steckdosen holt die Box die Statistik bei jedem Lesen per Funk – Abstand lang lassen.</dd>
+                <dt>topic <span class="property-type">string</span></dt>
+                <dd>Name der Einheit.</dd>
+            </dl>
+        </li>
+        <li>Geänderte Pläne: wie Ausgang 1, nur wenn der Plan seit dem letzten Lesen (seit dem Deploy)
+            anders ist, mit <code>msg.previous</code> = alter Plan.</li>
+    </ol>
+    <h3>Details</h3>
+    <p>Ist ein globaler Schlüssel eingetragen, liegen alle Pläne im globalen Kontext als Objekt nach UID
+       (<code>payload</code>, <code>raw</code>, <code>readAt</code>).</p>
+    <p>Wochenpläne gibt die FRITZ!Box nur an Benutzer mit dem Recht <b>FRITZ!Box Einstellungen</b> heraus;
+       mit dem Smart-Home-Recht allein antwortet sie mit Fehler 3001.</p>
+</script>

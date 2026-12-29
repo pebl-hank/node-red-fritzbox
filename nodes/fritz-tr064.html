@@ -1,0 +1,165 @@
+<script type="text/javascript">
+    (function () {
+        /** Text in the editor language. RED._ alone does not find the texts of a node. */
+        function translate(key, params) {
+            return RED.nodes.getType('fritz-tr064')._(key, params);
+        }
+
+        const RESULT = '#fritz-tr064-message';
+
+        /** Short name of a service: "urn:dslforum-org:service:Hosts:1" -> "Hosts:1". */
+        function shortName(service) {
+            return service.split(':service:').pop();
+        }
+
+        /** Fill a selection; the saved value stays in the list even if the box does not offer it. */
+        function fillSelect(select, entries, selected) {
+            select.empty();
+            $('<option>').val('').text(translate('fritz-tr064.label.fromMessage')).appendTo(select);
+            entries.forEach(function (entry) {
+                $('<option>').val(entry.value).text(entry.text).appendTo(select);
+            });
+            if (selected && !entries.some(function (entry) { return entry.value === selected; })) {
+                $('<option>').val(selected).text(shortName(selected)).appendTo(select);
+            }
+            select.val(selected || '');
+        }
+
+        /** Ask the runtime; calls onAnswer only if it worked, otherwise shows the reason. */
+        function askBox(path, onAnswer) {
+            const boxId = $('#node-input-box').val();
+            if (!boxId || boxId === '_ADD_') {
+                $(RESULT).text(translate('fritz-tr064.load.chooseBox'));
+                return;
+            }
+            $(RESULT).text(translate('fritz-tr064.load.running'));
+            $.getJSON('fritz-tr064/' + encodeURIComponent(boxId) + '/' + path, function (answer) {
+                $(RESULT).text(answer.ok ? '' : translate('fritz-tr064.load.' + answer.key, answer.params));
+                if (answer.ok) {
+                    onAnswer(answer);
+                }
+            }).fail(function (xhr) {
+                $(RESULT).text(translate('fritz-tr064.load.failed', { message: 'HTTP ' + xhr.status }));
+            });
+        }
+
+        /** "NewEnable (boolean), NewChannel (ui1)" */
+        function describeValues(values) {
+            return values.map(function (value) {
+                const allowed = value.allowedValues.length > 0 ? ': ' + value.allowedValues.join(' | ') : '';
+                return value.name + ' (' + value.dataType + allowed + ')';
+            }).join(', ') || '–';
+        }
+
+        /** Show inputs and outputs of the chosen action. */
+        function showAction(actions) {
+            const box = $('#fritz-tr064-values').empty();
+            const action = actions.find(function (entry) { return entry.name === $('#node-input-action').val(); });
+            if (!action) {
+                return;
+            }
+            $('<div>').text(translate('fritz-tr064.label.inputs') + ' ' + describeValues(action.inputs)).appendTo(box);
+            $('<div>').text(translate('fritz-tr064.label.outputs') + ' ' + describeValues(action.outputs)).appendTo(box);
+            if (!action.onlyReads) {
+                $('<div>').css('font-weight', 'bold').text(translate('fritz-tr064.label.changes')).appendTo(box);
+            }
+        }
+
+        RED.nodes.registerType('fritz-tr064', {
+            category: 'FRITZ!Box',
+            color: '#e2d96e',
+            defaults: {
+                name: { value: '' },
+                box: { value: '', type: 'fritz-rest-box', required: true },
+                service: { value: '' },
+                action: { value: '' },
+            },
+            inputs: 1,
+            outputs: 1,
+            icon: 'font-awesome/fa-sitemap',
+            paletteLabel: 'fritz tr064',
+            label: function () {
+                return this.name || this.action || 'TR-064';
+            },
+            labelStyle: function () {
+                return this.name ? 'node_label_italic' : '';
+            },
+            oneditprepare: function () {
+                const serviceSelect = $('#node-input-service');
+                const actionSelect = $('#node-input-action');
+                let actions = [];
+                let shownService = this.service || '';
+                fillSelect(serviceSelect, [], this.service);
+                fillSelect(actionSelect, [], this.action);
+
+                /** Load the actions of the chosen service. */
+                function loadActions(selected) {
+                    const service = serviceSelect.val();
+                    actions = [];
+                    fillSelect(actionSelect, [], selected);
+                    showAction(actions);
+                    if (!service) {
+                        return;
+                    }
+                    askBox('actions?service=' + encodeURIComponent(service), function (answer) {
+                        if (serviceSelect.val() !== service) {
+                            return;   // another service was chosen meanwhile
+                        }
+                        actions = answer.actions;
+                        fillSelect(actionSelect, actions.map(function (action) {
+                            return { value: action.name, text: action.name + (action.onlyReads ? '' : '  *') };
+                        }), selected);
+                        showAction(actions);
+                    });
+                }
+
+                // The editor also triggers "change" when the dialog opens: keep the saved action then.
+                serviceSelect.on('change', function () {
+                    if (serviceSelect.val() !== shownService) {
+                        shownService = serviceSelect.val();
+                        loadActions('');
+                    }
+                });
+                actionSelect.on('change', function () { showAction(actions); });
+                $('#fritz-tr064-load').on('click', function () {
+                    askBox('services', function (answer) {
+                        fillSelect(serviceSelect, answer.services.map(function (service) {
+                            return { value: service, text: shortName(service) };
+                        }), serviceSelect.val());
+                        loadActions(actionSelect.val());
+                    });
+                });
+            },
+        });
+    })();
+</script>
+
+<script type="text/html" data-template-name="fritz-tr064">
+    <div class="form-row">
+        <label for="node-input-box"><i class="fa fa-server"></i> <span data-i18n="fritz-tr064.label.box"></span></label>
+        <input type="text" id="node-input-box">
+    </div>
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <button type="button" class="red-ui-button" id="fritz-tr064-load">
+            <i class="fa fa-refresh"></i> <span data-i18n="fritz-tr064.label.load"></span>
+        </button>
+        <span id="fritz-tr064-message" style="margin-left:8px;"></span>
+    </div>
+    <div class="form-row">
+        <label for="node-input-service"><i class="fa fa-cubes"></i> <span data-i18n="fritz-tr064.label.service"></span></label>
+        <select id="node-input-service" style="width:70%;"></select>
+    </div>
+    <div class="form-row">
+        <label for="node-input-action"><i class="fa fa-bolt"></i> <span data-i18n="fritz-tr064.label.action"></span></label>
+        <select id="node-input-action" style="width:70%;"></select>
+    </div>
+    <div class="form-row">
+        <div id="fritz-tr064-values" style="margin-left:105px; overflow-wrap:anywhere;"></div>
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="fritz-tr064.label.name"></span></label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-tips" data-i18n="[html]fritz-tr064.tip"></div>
+</script>

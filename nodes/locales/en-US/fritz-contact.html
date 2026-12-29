@@ -1,0 +1,20 @@
+<script type="text/html" data-help-name="fritz-contact">
+    <p>Finds the name for a phone number in the phonebooks of the FRITZ!Box.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object | string</span></dt>
+        <dd>An event of <code>fritz-callmonitor</code>, or a phone number as text.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload.callerName, payload.calleeName <span class="property-type">string</span></dt>
+        <dd>For a call event: names added to the event, empty if unknown.</dd>
+        <dt>payload.callerContacts, payload.calleeContacts <span class="property-type">array</span></dt>
+        <dd>For a call event: all matching contacts, in the format of <code>fritz-phonebook</code>.</dd>
+        <dt>payload.number, payload.name, payload.contacts</dt>
+        <dd>For a number: the number, the name (empty if unknown) and all matching contacts.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>The phonebook is loaded with the first message and kept in memory for the given time. If it cannot be read, a call event is passed on without names and a warning is shown. The comparison assumes the prefixes <code>0</code> and <code>00</code>, as in Germany, Austria and Switzerland. Without area code, local numbers without prefix are only found in the same spelling.</p>
+    <p>The FRITZ!Box user needs the right for <b>voice messages, fax messages, FRITZ!App Fon and call list</b>.</p>
+</script>

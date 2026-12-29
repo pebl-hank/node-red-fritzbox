@@ -1,0 +1,33 @@
+{
+    "fritz-rest-overview": {
+        "paletteName": "aktuelle Werte",
+        "label": {
+            "box": "FRITZ!Box",
+            "units": "Einheiten",
+            "loadUnits": "Einheiten von der Box laden",
+            "interval": "Lesen alle",
+            "minutes": "min (0 = nur auf Eingang)",
+            "contextKey": "Globaler Schlüssel",
+            "name": "Name"
+        },
+        "tip": "Keine Einheit gewählt = alle Einheiten. Die Liste lässt sich erst laden, wenn die Box deployt ist. Eine Abfrage je Lesevorgang; das Recht Smart Home genügt. Globaler Schlüssel leer = nichts im globalen Kontext ablegen.",
+        "outputs": {
+            "values": "Werte je Einheit"
+        },
+        "units": {
+            "chooseBox": "Erst eine Box wählen.",
+            "notDeployed": "Box noch nicht deployt – erst deployen, dann laden.",
+            "httpError": "Box antwortet HTTP __status__ (Fehler __code__).",
+            "networkError": "Fehler: __message__"
+        },
+        "status": {
+            "noBox": "keine Box eingestellt",
+            "reading": "lese",
+            "error": "Fehler"
+        },
+        "errors": {
+            "busy": "Lese noch, Anfrage ignoriert.",
+            "httpError": "HTTP __status__ (Fehler __code__) für /overview"
+        }
+    }
+}

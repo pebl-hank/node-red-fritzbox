@@ -1,0 +1,31 @@
+<script type="text/html" data-help-name="fritz-callmonitor">
+    <p>Sendet bei jedem eingehenden, ausgehenden, angenommenen und beendeten Anruf der FRITZ!Box eine Nachricht.
+       Hört nur zu.</p>
+    <h3>Ausgaben</h3>
+    <dl class="message-properties">
+        <dt>payload.type <span class="property-type">string</span></dt>
+        <dd><code>INBOUND</code> (es klingelt), <code>OUTBOUND</code> (jemand wählt), <code>CONNECT</code>
+            (angenommen), <code>DISCONNECT</code> (beendet), <code>MISSED</code> (eingehender Anruf nicht angenommen),
+            <code>UNREACHED</code> (ausgehender Anruf nicht angenommen).</dd>
+        <dt>payload.timestamp <span class="property-type">string</span></dt>
+        <dd>Zeit des Ereignisses, wie die Box sie sendet: <code>TT.MM.JJ HH:MM:SS</code>.</dd>
+        <dt>payload.caller, payload.callee <span class="property-type">string</span></dt>
+        <dd>Nummer des Anrufers und des Angerufenen. <code>caller</code> ist leer, wenn die Nummer unterdrückt ist.</dd>
+        <dt>payload.duration <span class="property-type">string</span></dt>
+        <dd>Gesprächsdauer in Sekunden, nur am Ende eines Anrufs.</dd>
+        <dt>payload.extension <span class="property-type">string</span></dt>
+        <dd>Nebenstelle an der Box, bei ausgehenden und angenommenen Anrufen.</dd>
+        <dt>payload.id <span class="property-type">string</span></dt>
+        <dd>Nummer der Verbindung; gleich bei allen Ereignissen eines Anrufs.</dd>
+        <dt>topic <span class="property-type">string</span></dt>
+        <dd>Das im Node eingetragene Topic.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Den Anrufmonitor einmal einschalten: an einem Telefon an der Box <code>#96*5*</code> wählen
+       (<code>#96*4*</code> schaltet ihn wieder aus). Vorher lehnt die Box die Verbindung ab.</p>
+    <p>Vom Config-Node wird nur die Adresse benutzt; es findet keine Anmeldung statt. Nach einem Neustart der Box
+       oder einem Netzausfall verbindet sich der Node von selbst neu, zuerst nach 5 Sekunden, dann seltener
+       (höchstens alle 5 Minuten). Anrufe in dieser Zeit werden nicht nachgemeldet.</p>
+    <p>Die Felder sind dieselben wie beim Node <code>fritzbox-callmonitor</code> aus
+       <code>node-red-contrib-fritz</code>.</p>
+</script>

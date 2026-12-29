@@ -1,0 +1,45 @@
+<script type="text/javascript">
+    RED.nodes.registerType('fritz-callmonitor', {
+        category: 'FRITZ!Box',
+        color: '#e2d96e',
+        defaults: {
+            name: { value: '' },
+            box: { value: '', type: 'fritz-rest-box', required: true },
+            port: { value: 1012, validate: RED.validators.number() },
+            topic: { value: '' },
+        },
+        inputs: 0,
+        outputs: 1,
+        outputLabels: function () {
+            return this._('fritz-callmonitor.outputs.call');
+        },
+        icon: 'font-awesome/fa-phone',
+        paletteLabel: 'fritz callmonitor',
+        label: function () {
+            return this.name || this._('fritz-callmonitor.paletteName');
+        },
+        labelStyle: function () {
+            return this.name ? 'node_label_italic' : '';
+        },
+    });
+</script>
+
+<script type="text/html" data-template-name="fritz-callmonitor">
+    <div class="form-row">
+        <label for="node-input-box"><i class="fa fa-server"></i> <span data-i18n="fritz-callmonitor.label.box"></span></label>
+        <input type="text" id="node-input-box">
+    </div>
+    <div class="form-row">
+        <label for="node-input-port"><i class="fa fa-plug"></i> <span data-i18n="fritz-callmonitor.label.port"></span></label>
+        <input type="text" id="node-input-port" style="width:80px;" placeholder="1012">
+    </div>
+    <div class="form-row">
+        <label for="node-input-topic"><i class="fa fa-tasks"></i> <span data-i18n="fritz-callmonitor.label.topic"></span></label>
+        <input type="text" id="node-input-topic">
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="fritz-callmonitor.label.name"></span></label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-tips" data-i18n="[html]fritz-callmonitor.tip"></div>
+</script>

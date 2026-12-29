@@ -1,0 +1,30 @@
+{
+    "fritz-tr064": {
+        "label": {
+            "box": "FRITZ!Box",
+            "service": "Dienst",
+            "action": "Aktion",
+            "name": "Name",
+            "load": "Von der Box laden",
+            "fromMessage": "– aus der Nachricht –",
+            "inputs": "Eingabe (msg.payload):",
+            "outputs": "Ausgabe:",
+            "changes": "* Kann etwas ändern: Im Config-Node muss „TR-064-Änderungen erlauben“ angehakt sein."
+        },
+        "tip": "„Von der Box laden“ braucht einen übernommenen (Deploy) Config-Node. Eine leere Auswahl füllen <code>msg.service</code> und <code>msg.action</code>.",
+        "load": {
+            "running": "Lade …",
+            "chooseBox": "Bitte zuerst eine Box wählen.",
+            "notDeployed": "Erst den Config-Node übernehmen (Deploy).",
+            "failed": "Nicht geladen: __message__"
+        },
+        "errors": {
+            "nothingChosen": "Kein Dienst oder keine Aktion gewählt, weder im Node noch in msg.service und msg.action."
+        },
+        "status": {
+            "noBox": "keine Box eingestellt",
+            "asking": "frage die Box",
+            "error": "Fehler"
+        }
+    }
+}

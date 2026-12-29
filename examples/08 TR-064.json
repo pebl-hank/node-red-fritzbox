@@ -1,0 +1,128 @@
+[
+    {
+        "id": "ex8tab",
+        "type": "tab",
+        "label": "FRITZ! TR-064"
+    },
+    {
+        "id": "ex8box",
+        "type": "fritz-rest-box",
+        "name": "FRITZ!Box",
+        "host": "fritz.box",
+        "protocol": "http",
+        "allowSelfSigned": false,
+        "timeout": 15
+    },
+    {
+        "id": "ex8c1",
+        "type": "comment",
+        "z": "ex8tab",
+        "name": "Is a device at home? Guest WLAN on? (only reads)",
+        "info": "Replace the MAC address in the inject node by the one of your phone (shown in the FRITZ!Box under Home Network).\nSwitch off changing (private) MAC addresses for your WLAN on the phone.\nGuest WLAN is WLANConfiguration:3 on boxes with two WLAN bands, otherwise :2 or :4.",
+        "x": 230,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "ex8in1",
+        "type": "inject",
+        "z": "ex8tab",
+        "name": "MAC address",
+        "props": [
+            {
+                "p": "payload",
+                "v": "{\"NewMACAddress\":\"02:00:00:00:00:01\"}",
+                "vt": "json"
+            }
+        ],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 130,
+        "y": 120,
+        "wires": [
+            [
+                "ex8host"
+            ]
+        ]
+    },
+    {
+        "id": "ex8host",
+        "type": "fritz-tr064",
+        "z": "ex8tab",
+        "name": "",
+        "box": "ex8box",
+        "service": "urn:dslforum-org:service:Hosts:1",
+        "action": "GetSpecificHostEntry",
+        "x": 370,
+        "y": 120,
+        "wires": [
+            [
+                "ex8dbg1"
+            ]
+        ]
+    },
+    {
+        "id": "ex8dbg1",
+        "type": "debug",
+        "z": "ex8tab",
+        "name": "device at home",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload.NewActive",
+        "targetType": "msg",
+        "x": 620,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "ex8in2",
+        "type": "inject",
+        "z": "ex8tab",
+        "name": "guest WLAN",
+        "props": [],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 120,
+        "y": 200,
+        "wires": [
+            [
+                "ex8wlan"
+            ]
+        ]
+    },
+    {
+        "id": "ex8wlan",
+        "type": "fritz-tr064",
+        "z": "ex8tab",
+        "name": "",
+        "box": "ex8box",
+        "service": "urn:dslforum-org:service:WLANConfiguration:3",
+        "action": "GetInfo",
+        "x": 370,
+        "y": 200,
+        "wires": [
+            [
+                "ex8dbg2"
+            ]
+        ]
+    },
+    {
+        "id": "ex8dbg2",
+        "type": "debug",
+        "z": "ex8tab",
+        "name": "guest WLAN on",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload.NewEnable",
+        "targetType": "msg",
+        "x": 620,
+        "y": 200,
+        "wires": []
+    }
+]

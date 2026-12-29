@@ -1,0 +1,135 @@
+[
+    {
+        "id": "ex1tab",
+        "type": "tab",
+        "label": "FRITZ! current values"
+    },
+    {
+        "id": "ex1box",
+        "type": "fritz-rest-box",
+        "name": "FRITZ!Box",
+        "host": "fritz.box",
+        "protocol": "http",
+        "allowSelfSigned": false,
+        "timeout": 15
+    },
+    {
+        "id": "ex1c1",
+        "type": "comment",
+        "z": "ex1tab",
+        "name": "Current values of all Smart Home units",
+        "info": "1. Open the FRITZ!Box config node, enter address, user and password, press 'Test connection'.\n2. Deploy, press the button.\n\nThe node also reads every 5 minutes by itself (set 0 to read only on input). The Smart Home right is enough.",
+        "x": 200,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "ex1inj",
+        "type": "inject",
+        "z": "ex1tab",
+        "name": "read now",
+        "props": [],
+        "repeat": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "ex1ov"
+            ]
+        ]
+    },
+    {
+        "id": "ex1ov",
+        "type": "fritz-rest-overview",
+        "z": "ex1tab",
+        "name": "",
+        "box": "ex1box",
+        "units": [],
+        "interval": 5,
+        "contextKey": "fritzOverview",
+        "x": 320,
+        "y": 100,
+        "wires": [
+            [
+                "ex1dbg",
+                "ex1sw"
+            ]
+        ]
+    },
+    {
+        "id": "ex1dbg",
+        "type": "debug",
+        "z": "ex1tab",
+        "name": "all values",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 540,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "ex1sw",
+        "type": "switch",
+        "z": "ex1tab",
+        "name": "has temperature",
+        "property": "payload.temperature",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "nnull"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 540,
+        "y": 140,
+        "wires": [
+            [
+                "ex1chg"
+            ]
+        ]
+    },
+    {
+        "id": "ex1chg",
+        "type": "change",
+        "z": "ex1tab",
+        "name": "payload = temperature",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temperature",
+                "tot": "msg"
+            }
+        ],
+        "x": 750,
+        "y": 140,
+        "wires": [
+            [
+                "ex1dbg2"
+            ]
+        ]
+    },
+    {
+        "id": "ex1dbg2",
+        "type": "debug",
+        "z": "ex1tab",
+        "name": "temperature per unit (e.g. for a chart)",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 1010,
+        "y": 140,
+        "wires": []
+    }
+]

@@ -1,0 +1,110 @@
+<script type="text/javascript">
+    (function () {
+        /** Text in the editor language. RED._ alone does not find the texts of a node. */
+        function translate(key, params) {
+            return RED.nodes.getType('fritz-rest-overview')._(key, params);
+        }
+
+        /** Fill the unit list: units of the box plus already selected UIDs not in that list. */
+        function fillUnitList(select, units, selected) {
+            select.empty();
+            const known = {};
+            units.forEach(function (unit) {
+                known[unit.uid] = true;
+                $('<option>').val(unit.uid).text(unit.name + '  (' + unit.uid + ')').appendTo(select);
+            });
+            selected.forEach(function (uid) {
+                if (!known[uid]) {
+                    $('<option>').val(uid).text(uid).appendTo(select);
+                }
+            });
+            select.val(selected);
+        }
+
+        /** Ask the runtime for all units of the deployed box. */
+        function loadUnits(boxId, select, selected, message) {
+            message.text('');
+            if (!boxId || boxId === '_ADD_') {
+                message.text(translate('fritz-rest-overview.units.chooseBox'));
+                return;
+            }
+            $.getJSON('fritz-rest-box/' + encodeURIComponent(boxId) + '/units?all=1', function (answer) {
+                if (answer.ok) {
+                    fillUnitList(select, answer.units, selected);
+                } else {
+                    message.text(translate('fritz-rest-overview.units.' + answer.key, answer.params));
+                }
+            }).fail(function (xhr) {
+                message.text(translate('fritz-rest-overview.units.httpError', { status: xhr.status, code: '-' }));
+            });
+        }
+
+        RED.nodes.registerType('fritz-rest-overview', {
+            category: 'FRITZ!Box',
+            color: '#e2d96e',
+            defaults: {
+                name: { value: '' },
+                box: { value: '', type: 'fritz-rest-box', required: true },
+                units: { value: [] },
+                interval: { value: 5, validate: RED.validators.number() },
+                contextKey: { value: 'fritzOverview' },
+            },
+            inputs: 1,
+            outputs: 1,
+            outputLabels: function () {
+                return translate('fritz-rest-overview.outputs.values');
+            },
+            icon: 'font-awesome/fa-thermometer-half',
+            paletteLabel: 'fritz overview',
+            label: function () {
+                return this.name || translate('fritz-rest-overview.paletteName');
+            },
+            labelStyle: function () {
+                return this.name ? 'node_label_italic' : '';
+            },
+            oneditprepare: function () {
+                const node = this;
+                const select = $('#node-input-overview-units-select');
+                const message = $('#fritz-rest-overview-units-message');
+                fillUnitList(select, [], node.units || []);
+                $('#fritz-rest-overview-load-units').on('click', function () {
+                    loadUnits($('#node-input-box').val(), select, select.val() || [], message);
+                });
+            },
+            oneditsave: function () {
+                this.units = $('#node-input-overview-units-select').val() || [];
+            },
+        });
+    })();
+</script>
+
+<script type="text/html" data-template-name="fritz-rest-overview">
+    <div class="form-row">
+        <label for="node-input-box"><i class="fa fa-server"></i> <span data-i18n="fritz-rest-overview.label.box"></span></label>
+        <input type="text" id="node-input-box">
+    </div>
+    <div class="form-row">
+        <label for="node-input-overview-units-select"><i class="fa fa-list"></i> <span data-i18n="fritz-rest-overview.label.units"></span></label>
+        <select id="node-input-overview-units-select" multiple size="6" style="width:70%;"></select>
+    </div>
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <button type="button" class="red-ui-button" id="fritz-rest-overview-load-units">
+            <i class="fa fa-refresh"></i> <span data-i18n="fritz-rest-overview.label.loadUnits"></span>
+        </button>
+        <span id="fritz-rest-overview-units-message" style="margin-left:8px;"></span>
+    </div>
+    <div class="form-row">
+        <label for="node-input-interval"><i class="fa fa-clock-o"></i> <span data-i18n="fritz-rest-overview.label.interval"></span></label>
+        <input type="text" id="node-input-interval" style="width:80px;"> <span data-i18n="fritz-rest-overview.label.minutes"></span>
+    </div>
+    <div class="form-row">
+        <label for="node-input-contextKey"><i class="fa fa-database"></i> <span data-i18n="fritz-rest-overview.label.contextKey"></span></label>
+        <input type="text" id="node-input-contextKey" placeholder="fritzOverview">
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="fritz-rest-overview.label.name"></span></label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-tips" data-i18n="[html]fritz-rest-overview.tip"></div>
+</script>

@@ -1,0 +1,16 @@
+{
+    "fritz-phonebook": {
+        "paletteName": "Phonebook",
+        "label": {
+            "box": "FRITZ!Box",
+            "phonebook": "Phonebook",
+            "name": "Name"
+        },
+        "tip": "Number of the phonebook, <code>0</code> is the first one; empty = all. The FRITZ!Box user needs the right for <b>voice messages, fax messages, FRITZ!App Fon and call list</b>.",
+        "status": {
+            "noBox": "no box configured",
+            "asking": "asking the box",
+            "error": "error"
+        }
+    }
+}

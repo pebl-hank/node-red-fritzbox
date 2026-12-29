@@ -1,0 +1,116 @@
+<script type="text/javascript">
+    (function () {
+        /** Text in the editor language. RED._ alone does not find the texts of a node. */
+        function translate(key, params) {
+            return RED.nodes.getType('fritz-rest-schedule')._(key, params);
+        }
+
+        /** Fill the unit list: units of the box plus already selected UIDs not in that list. */
+        function fillUnitList(select, units, selected) {
+            select.empty();
+            const known = {};
+            units.forEach(function (unit) {
+                known[unit.uid] = true;
+                $('<option>').val(unit.uid).text(unit.name + '  (' + unit.uid + ')').appendTo(select);
+            });
+            selected.forEach(function (uid) {
+                if (!known[uid]) {
+                    $('<option>').val(uid).text(uid).appendTo(select);
+                }
+            });
+            select.val(selected);
+        }
+
+        /** Ask the runtime for the units of the deployed box. */
+        function loadUnits(boxId, select, selected, message) {
+            message.text('');
+            if (!boxId || boxId === '_ADD_') {
+                message.text(translate('fritz-rest-schedule.units.chooseBox'));
+                return;
+            }
+            $.getJSON('fritz-rest-box/' + encodeURIComponent(boxId) + '/units', function (answer) {
+                if (answer.ok) {
+                    fillUnitList(select, answer.units, selected);
+                } else {
+                    message.text(translate('fritz-rest-schedule.units.' + answer.key, answer.params));
+                }
+            }).fail(function (xhr) {
+                message.text(translate('fritz-rest-schedule.units.httpError', { status: xhr.status, code: '-' }));
+            });
+        }
+
+        RED.nodes.registerType('fritz-rest-schedule', {
+            category: 'FRITZ!Box',
+            color: '#e2d96e',
+            defaults: {
+                name: { value: '' },
+                box: { value: '', type: 'fritz-rest-box', required: true },
+                units: { value: [] },
+                interval: { value: 60, validate: RED.validators.number() },
+                contextKey: { value: 'fritzSchedules' },
+                statistics: { value: true },
+            },
+            inputs: 1,
+            outputs: 2,
+            outputLabels: function (index) {
+                return translate(index === 0 ? 'fritz-rest-schedule.outputs.schedule' : 'fritz-rest-schedule.outputs.changed');
+            },
+            icon: 'font-awesome/fa-calendar',
+            paletteLabel: 'fritz schedule',
+            label: function () {
+                return this.name || translate('fritz-rest-schedule.paletteName');
+            },
+            labelStyle: function () {
+                return this.name ? 'node_label_italic' : '';
+            },
+            oneditprepare: function () {
+                const node = this;
+                const select = $('#node-input-units-select');
+                const message = $('#fritz-rest-schedule-units-message');
+                fillUnitList(select, [], node.units || []);
+                $('#fritz-rest-schedule-load-units').on('click', function () {
+                    loadUnits($('#node-input-box').val(), select, select.val() || [], message);
+                });
+            },
+            oneditsave: function () {
+                this.units = $('#node-input-units-select').val() || [];
+            },
+        });
+    })();
+</script>
+
+<script type="text/html" data-template-name="fritz-rest-schedule">
+    <div class="form-row">
+        <label for="node-input-box"><i class="fa fa-server"></i> <span data-i18n="fritz-rest-schedule.label.box"></span></label>
+        <input type="text" id="node-input-box">
+    </div>
+    <div class="form-row">
+        <label for="node-input-units-select"><i class="fa fa-list"></i> <span data-i18n="fritz-rest-schedule.label.units"></span></label>
+        <select id="node-input-units-select" multiple size="6" style="width:70%;"></select>
+    </div>
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <button type="button" class="red-ui-button" id="fritz-rest-schedule-load-units">
+            <i class="fa fa-refresh"></i> <span data-i18n="fritz-rest-schedule.label.loadUnits"></span>
+        </button>
+        <span id="fritz-rest-schedule-units-message" style="margin-left:8px;"></span>
+    </div>
+    <div class="form-row">
+        <label for="node-input-interval"><i class="fa fa-clock-o"></i> <span data-i18n="fritz-rest-schedule.label.interval"></span></label>
+        <input type="text" id="node-input-interval" style="width:80px;"> <span data-i18n="fritz-rest-schedule.label.minutes"></span>
+    </div>
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <input type="checkbox" id="node-input-statistics" style="display:inline-block; width:auto; vertical-align:top;">
+        <label for="node-input-statistics" style="width:auto;" data-i18n="fritz-rest-schedule.label.statistics"></label>
+    </div>
+    <div class="form-row">
+        <label for="node-input-contextKey"><i class="fa fa-database"></i> <span data-i18n="fritz-rest-schedule.label.contextKey"></span></label>
+        <input type="text" id="node-input-contextKey" placeholder="fritzSchedules">
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="fritz-rest-schedule.label.name"></span></label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-tips" data-i18n="[html]fritz-rest-schedule.tip"></div>
+</script>

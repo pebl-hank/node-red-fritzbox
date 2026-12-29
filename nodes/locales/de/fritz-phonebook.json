@@ -1,0 +1,16 @@
+{
+    "fritz-phonebook": {
+        "paletteName": "Telefonbuch",
+        "label": {
+            "box": "FRITZ!Box",
+            "phonebook": "Telefonbuch",
+            "name": "Name"
+        },
+        "tip": "Nummer des Telefonbuchs, <code>0</code> ist das erste; leer = alle. Der FRITZ!Box-Benutzer braucht das Recht für <b>Sprachnachrichten, Faxnachrichten, FRITZ!App Fon und Anrufliste</b>.",
+        "status": {
+            "noBox": "keine Box eingestellt",
+            "asking": "frage die Box",
+            "error": "Fehler"
+        }
+    }
+}

@@ -1,0 +1,116 @@
+<script type="text/javascript">
+    (function () {
+        /** Text in the editor language. RED._ alone does not find the texts of a node. */
+        function translate(key, params) {
+            return RED.nodes.getType('fritz-rest-control')._(key, params);
+        }
+
+        const ACTIONS = ['setPoint', 'adjustSetPoint', 'setPointComfort', 'setPointReduced',
+            'boost', 'windowOpen', 'onOff', 'comfort', 'reduced', 'schedule',
+            'holiday', 'summer', 'temperatureOffset', 'keyLock',
+            'level', 'color', 'colorTemperature', 'blind', 'applyTemplate', 'automation', 'msg'];
+
+        /** Fill the unit select; keeps an already chosen UID even if the box is not loaded yet. */
+        function fillUnitSelect(select, units, selected) {
+            select.empty();
+            $('<option>').val('').text(translate('fritz-rest-control.label.unitFromMsg')).appendTo(select);
+            let found = selected === '';
+            units.forEach(function (unit) {
+                found = found || unit.uid === selected;
+                const isUnit = unit.unitType !== 'template' && unit.unitType !== 'automation';
+                const prefix = isUnit ? '' : translate('fritz-rest-control.label.' + unit.unitType + 'Prefix') + ' ';
+                $('<option>').val(unit.uid).text(prefix + unit.name + '  (' + unit.uid + ')').appendTo(select);
+            });
+            if (!found) {
+                $('<option>').val(selected).text(selected).appendTo(select);
+            }
+            select.val(selected);
+        }
+
+        RED.nodes.registerType('fritz-rest-control', {
+            category: 'FRITZ!Box',
+            color: '#e2d96e',
+            defaults: {
+                name: { value: '' },
+                box: { value: '', type: 'fritz-rest-box', required: true },
+                unit: { value: '' },
+                action: { value: 'setPoint' },
+                defaultMinutes: { value: 30, validate: RED.validators.number() },
+            },
+            inputs: 1,
+            outputs: 1,
+            outputLabels: function () {
+                return translate('fritz-rest-control.outputs.after');
+            },
+            icon: 'font-awesome/fa-sliders',
+            paletteLabel: 'fritz control',
+            align: 'right',
+            label: function () {
+                return this.name || translate('fritz-rest-control.actions.' + this.action);
+            },
+            labelStyle: function () {
+                return this.name ? 'node_label_italic' : '';
+            },
+            oneditprepare: function () {
+                const node = this;
+                const actionSelect = $('#node-input-action');
+                ACTIONS.forEach(function (action) {
+                    $('<option>').val(action).text(translate('fritz-rest-control.actions.' + action)).appendTo(actionSelect);
+                });
+                actionSelect.val(node.action);
+                const unitSelect = $('#node-input-unit-select');
+                fillUnitSelect(unitSelect, [], node.unit || '');
+                $('#fritz-rest-control-load-units').on('click', function () {
+                    const message = $('#fritz-rest-control-units-message');
+                    const boxId = $('#node-input-box').val();
+                    message.text('');
+                    if (!boxId || boxId === '_ADD_') {
+                        message.text(translate('fritz-rest-control.units.chooseBox'));
+                        return;
+                    }
+                    $.getJSON('fritz-rest-box/' + encodeURIComponent(boxId) + '/units?all=1&templates=1', function (answer) {
+                        if (answer.ok) {
+                            fillUnitSelect(unitSelect, answer.units, unitSelect.val() || '');
+                        } else {
+                            message.text(translate('fritz-rest-control.units.' + answer.key, answer.params));
+                        }
+                    });
+                });
+            },
+            oneditsave: function () {
+                this.unit = $('#node-input-unit-select').val() || '';
+            },
+        });
+    })();
+</script>
+
+<script type="text/html" data-template-name="fritz-rest-control">
+    <div class="form-row">
+        <label for="node-input-box"><i class="fa fa-server"></i> <span data-i18n="fritz-rest-control.label.box"></span></label>
+        <input type="text" id="node-input-box">
+    </div>
+    <div class="form-row">
+        <label for="node-input-unit-select"><i class="fa fa-crosshairs"></i> <span data-i18n="fritz-rest-control.label.unit"></span></label>
+        <select id="node-input-unit-select" style="width:70%;"></select>
+    </div>
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <button type="button" class="red-ui-button" id="fritz-rest-control-load-units">
+            <i class="fa fa-refresh"></i> <span data-i18n="fritz-rest-control.label.loadUnits"></span>
+        </button>
+        <span id="fritz-rest-control-units-message" style="margin-left:8px;"></span>
+    </div>
+    <div class="form-row">
+        <label for="node-input-action"><i class="fa fa-cog"></i> <span data-i18n="fritz-rest-control.label.action"></span></label>
+        <select id="node-input-action" style="width:70%;"></select>
+    </div>
+    <div class="form-row">
+        <label for="node-input-defaultMinutes"><i class="fa fa-clock-o"></i> <span data-i18n="fritz-rest-control.label.defaultMinutes"></span></label>
+        <input type="text" id="node-input-defaultMinutes" style="width:80px;"> <span data-i18n="fritz-rest-control.label.minutesHint"></span>
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="fritz-rest-control.label.name"></span></label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-tips" data-i18n="[html]fritz-rest-control.tip"></div>
+</script>

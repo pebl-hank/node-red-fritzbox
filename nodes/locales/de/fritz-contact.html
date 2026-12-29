@@ -1,0 +1,20 @@
+<script type="text/html" data-help-name="fritz-contact">
+    <p>Sucht zu einer Rufnummer den Namen in den Telefonbüchern der FRITZ!Box.</p>
+    <h3>Eingaben</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object | string</span></dt>
+        <dd>Ein Ereignis von <code>fritz-callmonitor</code> oder eine Rufnummer als Text.</dd>
+    </dl>
+    <h3>Ausgaben</h3>
+    <dl class="message-properties">
+        <dt>payload.callerName, payload.calleeName <span class="property-type">string</span></dt>
+        <dd>Beim Anruf-Ereignis: ergänzte Namen, leer wenn unbekannt.</dd>
+        <dt>payload.callerContacts, payload.calleeContacts <span class="property-type">array</span></dt>
+        <dd>Beim Anruf-Ereignis: alle passenden Kontakte im Format von <code>fritz-phonebook</code>.</dd>
+        <dt>payload.number, payload.name, payload.contacts</dt>
+        <dd>Bei einer Nummer: die Nummer, der Name (leer wenn unbekannt) und alle passenden Kontakte.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Das Telefonbuch wird mit der ersten Nachricht geladen und für die eingestellte Zeit im Speicher behalten. Ist es nicht lesbar, wird ein Anruf-Ereignis ohne Namen weitergegeben und eine Warnung gezeigt. Der Vergleich geht von den Vorwahlziffern <code>0</code> und <code>00</code> aus, wie in Deutschland, Österreich und der Schweiz. Ohne Ortsvorwahl werden Ortsnummern nur in gleicher Schreibweise gefunden.</p>
+    <p>Der FRITZ!Box-Benutzer braucht das Recht für <b>Sprachnachrichten, Faxnachrichten, FRITZ!App Fon und Anrufliste</b>.</p>
+</script>

@@ -1,0 +1,26 @@
+{
+    "fritz-callmonitor": {
+        "paletteName": "Anrufmonitor",
+        "label": {
+            "box": "FRITZ!Box",
+            "port": "Port",
+            "topic": "Topic",
+            "name": "Name"
+        },
+        "tip": "Der Anrufmonitor muss einmal an der FRITZ!Box eingeschaltet werden: an einem angeschlossenen Telefon <code>#96*5*</code> wählen (<code>#96*4*</code> schaltet ihn aus). Benutzer und Kennwort sind nicht nötig.",
+        "outputs": {
+            "call": "Anruf-Ereignis"
+        },
+        "status": {
+            "noBox": "keine Box eingestellt",
+            "connecting": "verbinde",
+            "connected": "verbunden",
+            "disconnected": "getrennt, neuer Versuch folgt"
+        },
+        "errors": {
+            "closedByBox": "Verbindung von der Box beendet",
+            "refused": "Die Box lehnt die Verbindung zum Anrufmonitor ab. Ist er eingeschaltet? An einem angeschlossenen Telefon #96*5* wählen. Der Node versucht es weiter. (__message__)",
+            "disconnected": "Anrufmonitor nicht verbunden, der Node versucht es weiter: __message__"
+        }
+    }
+}

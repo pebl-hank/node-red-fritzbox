@@ -1,0 +1,34 @@
+<script type="text/html" data-help-name="fritz-rest-schedule">
+    <p>Reads the weekly schedules of thermostats and switchable sockets (read-only).</p>
+    <h3>Inputs</h3>
+    <p>Any message starts a read. Additionally the node reads every <i>N</i> minutes
+       (first read 10 s after deploy); 0 = only on input.</p>
+    <h3>Outputs</h3>
+    <ol class="node-ports">
+        <li>Schedule per unit
+            <dl class="message-properties">
+                <dt>payload <span class="property-type">object</span></dt>
+                <dd><code>uid</code>, <code>name</code>, <code>unitType</code>, <code>timerMode</code>,
+                    <code>presets</code> (comfort/reduced °C, thermostats) and <code>days</code>:
+                    for <code>monday</code> … <code>sunday</code> the value active at midnight
+                    (<code>atMidnight</code>) and the switch <code>points</code>
+                    (<code>time</code> "HH:MM", <code>preset</code>/<code>celsius</code> or <code>on</code>).</dd>
+                <dt>raw <span class="property-type">object</span></dt>
+                <dd>The unchanged answer of <code>/configuration/units/{UID}</code>.</dd>
+                <dt>statistics <span class="property-type">object</span></dt>
+                <dd>If ticked: e.g. <code>temperatures[0].values</code> (newest first, day = every 15 min) with
+                    <code>approximateTimes</code>; <code>null</code> if the unit has none. Note: for sockets the
+                    box fetches statistics by radio on every read – keep the interval long.</dd>
+                <dt>topic <span class="property-type">string</span></dt>
+                <dd>Name of the unit.</dd>
+            </dl>
+        </li>
+        <li>Changed schedules: like output 1, only when the schedule differs from the previous
+            read since deploy, with <code>msg.previous</code> = old readable schedule.</li>
+    </ol>
+    <h3>Details</h3>
+    <p>With a global key set, all schedules are stored in the global context as an object by unit UID
+       (<code>payload</code>, <code>raw</code>, <code>readAt</code>).</p>
+    <p>The FRITZ!Box only gives weekly schedules to users with the right <b>FRITZ!Box settings</b>;
+       with the Smart Home right alone the box answers error 3001.</p>
+</script>
