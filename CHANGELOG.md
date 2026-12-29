@@ -1,6 +1,11 @@
 # Changelog
 
-Versions before 0.4.0 were never published.
+Versions before 0.4.0 were never published. 0.4.0 was published on GitHub only.
+
+## 0.4.1
+
+- First version on npm, marked as beta. The nodes work as in 0.4.0
+- README: installation from npm
 
 ## 0.4.0
 

@@ -2,6 +2,10 @@
 
 Node-RED nodes for the FRITZ!Box: heating, sockets, lamps, blinds, calls and more.
 
+> [!CAUTION]
+> **Beta version.** Only part of it has been tried on a real FRITZ!Box, see [What has been tested](#what-has-been-tested).
+> Details may still change between versions; [CHANGELOG.md](CHANGELOG.md) lists the changes.
+
 > [!IMPORTANT]
 > **Uses the new Smart Home REST API of FRITZ!OS 8** (8.20 or newer, 8.50+ recommended),
 > not the older AHA-HTTP interface.
@@ -16,11 +20,11 @@ Node-RED nodes for the FRITZ!Box: heating, sockets, lamps, blinds, calls and mor
 
 **Current values of all thermostats and sockets** (example 01, invented test data):
 
-![Example flow 01 in Node-RED: the current values node and the values of a thermostat in the debug sidebar](images/current-values.png)
+![Example flow 01 in Node-RED: the current values node and the values of a thermostat in the debug sidebar](https://raw.githubusercontent.com/pebl-hank/node-red-fritzbox/main/images/current-values.png)
 
 **Who is calling?** Call monitor with names from the phonebook, call list and contacts (example 07, invented test data):
 
-![Example flow 07 in Node-RED: an incoming call with the name of the caller in the debug sidebar](images/telephony.png)
+![Example flow 07 in Node-RED: an incoming call with the name of the caller in the debug sidebar](https://raw.githubusercontent.com/pebl-hank/node-red-fritzbox/main/images/telephony.png)
 
 ## What it can do
 
@@ -74,11 +78,15 @@ numbers, names or passwords.
 
 ## Installation
 
-The package is not on npm yet. Until then:
+In Node-RED: *Menu → Manage palette → Install*, search for `@pebl-hank/node-red-fritzbox` and install it.
 
-1. Download or clone this repository and run `npm pack` in its folder. This creates a `.tgz` file.
-2. In Node-RED: *Menu → Manage palette → Install*, use the upload button and choose the `.tgz` file.
-3. After an update restart Node-RED.
+If it is not listed there, install it in the Node-RED user directory (usually `~/.node-red`) and restart Node-RED:
+
+```
+npm install @pebl-hank/node-red-fritzbox
+```
+
+After an update restart Node-RED as well.
 
 ## Setting up a FRITZ!Box user
 
